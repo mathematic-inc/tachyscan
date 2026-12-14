@@ -1,0 +1,27 @@
+[package]
+name = "tachyscan"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Regular expressions compiled to ordinary Rust at compile time, with the regex 1.x dialect."
+readme = "README.md"
+repository.workspace = true
+license.workspace = true
+keywords = ["aot", "no-std", "proc-macro", "regex"]
+categories = ["no-std", "text-processing"]
+
+[features]
+default = ["std"]
+std = ["memchr/std"]
+
+[dependencies]
+memchr = { workspace = true, features = ["alloc"] }
+tachyscan_macros.workspace = true
+
+[dev-dependencies]
+# No `fork`: it needs processes, which wasm32-wasip1 does not have.
+proptest = { version = "=1.12.0", default-features = false, features = ["std"] }
+regex = { workspace = true, features = ["perf", "std", "unicode"] }
+
+[lints]
+workspace = true

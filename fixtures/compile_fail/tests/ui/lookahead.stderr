@@ -1,0 +1,8 @@
+error: pattern bytes 1..4 (line 1, column 2): regex parse error:
+           a(?=b)
+            ^^^
+       error: look-around, including look-ahead and look-behind, is not supported
+ --> tests/ui/lookahead.rs:2:9
+  |
+2 | #[regex("a(?=b)")]
+  |         ^^^^^^^^

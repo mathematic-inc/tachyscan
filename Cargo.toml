@@ -1,0 +1,103 @@
+[workspace]
+resolver = "2"
+members = [
+  "bench",
+  "bench/rebar/check",
+  "crates/tachyscan",
+  "crates/tachyscan_cli",
+  "crates/tachyscan_compiler",
+  "crates/tachyscan_macros",
+  "fixtures/compile_fail",
+  "fixtures/cross_def",
+  "fixtures/cross_use",
+  "fixtures/diff",
+  "fixtures/diff/shards/s0",
+  "fixtures/diff/shards/s1",
+  "fixtures/diff/shards/s2",
+  "fixtures/diff/shards/s3",
+  "fixtures/diff/shards/s4",
+  "fixtures/diff/shards/s5",
+  "fixtures/diff/shards/s6",
+  "fixtures/diff/shards/s7",
+  "fixtures/no_std",
+]
+exclude = ["fuzz"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.83"
+repository = "https://github.com/mathematic-inc/tachyscan"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+memchr = { version = "=2.8.4", default-features = false }
+proc-macro2 = "1.0.107"
+quote = "1.0.47"
+# The reference dialect. Pinned exactly: the compiler's semantics are defined
+# by these releases.
+regex = { version = "=1.13.2", default-features = false }
+regex-automata = { version = "=0.4.19", default-features = false }
+regex-syntax = { version = "=0.8.12", default-features = false }
+syn = { version = "3.0.10", default-features = false }
+tachyscan_compiler = { path = "crates/tachyscan_compiler", version = "=0.1.0" }
+tachyscan_macros = { path = "crates/tachyscan_macros", version = "=0.1.0" }
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+nursery = { level = "deny", priority = -1 }
+pedantic = { level = "deny", priority = -1 }
+redundant_pub_crate = "allow"
+
+[workspace.lints.rust]
+missing_debug_implementations = "deny"
+missing_docs = "deny"
+rust_2018_idioms = { level = "deny", priority = -1 }
+unreachable_pub = "deny"
+
+# The derives build their automata inside the proc macro. An unoptimized macro
+# takes about 15 times longer to expand a large Unicode pattern.
+[profile.dev.build-override]
+opt-level = 3
+
+[profile.release]
+debug = 1
+
+# The differential fixture's shards hold about 2,700 generated matchers. They
+# check what the generated code does, which does not change with the
+# optimizer, and LLVM's optimization of them takes longer than the tests run.
+[profile.release.package.tachyscan_fixture_diff_s0]
+opt-level = 0
+debug = 0
+
+[profile.release.package.tachyscan_fixture_diff_s1]
+opt-level = 0
+debug = 0
+
+[profile.release.package.tachyscan_fixture_diff_s2]
+opt-level = 0
+debug = 0
+
+[profile.release.package.tachyscan_fixture_diff_s3]
+opt-level = 0
+debug = 0
+
+[profile.release.package.tachyscan_fixture_diff_s4]
+opt-level = 0
+debug = 0
+
+[profile.release.package.tachyscan_fixture_diff_s5]
+opt-level = 0
+debug = 0
+
+[profile.release.package.tachyscan_fixture_diff_s6]
+opt-level = 0
+debug = 0
+
+[profile.release.package.tachyscan_fixture_diff_s7]
+opt-level = 0
+debug = 0
+
+# Release builds also optimize the derives.
+[profile.release.build-override]
+opt-level = 3

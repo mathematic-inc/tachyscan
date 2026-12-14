@@ -1,0 +1,34 @@
+[package]
+name = "tachyscan_bench"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Benchmarks against hand-written code, regex, an ahead-of-time DFA table and safe-regex."
+license.workspace = true
+publish = false
+
+[features]
+# Hyperscan (Vectorscan beyond x86-64) as one more engine. It links the
+# system's libhs. HYPERSCAN_LIB_DIR names its folder when the linker does
+# not find it, and on Linux LD_LIBRARY_PATH names the folder at run time.
+hyperscan = []
+
+[[bench]]
+harness = false
+name = "compare"
+
+[dependencies]
+memchr = { workspace = true, features = ["std"] }
+regex = { workspace = true, features = ["perf", "std", "unicode"] }
+regex-automata = { workspace = true, features = ["dfa-search", "perf", "std", "syntax"] }
+tachyscan = { path = "../crates/tachyscan" }
+
+[dev-dependencies]
+criterion = "=0.8.2"
+safe-regex = "=0.3.0"
+
+[build-dependencies]
+regex-automata = { workspace = true, features = ["dfa-build", "perf", "std", "syntax", "unicode"] }
+
+[lints]
+workspace = true

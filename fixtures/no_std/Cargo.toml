@@ -1,0 +1,14 @@
+[package]
+name = "tachyscan_fixture_no_std"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "A no_std consumer with only `core` and `alloc`, for embedded and Wasm targets."
+license.workspace = true
+publish = false
+
+[dependencies]
+tachyscan = { path = "../../crates/tachyscan", default-features = false }
+
+[lints]
+workspace = true

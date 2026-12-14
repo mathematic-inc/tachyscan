@@ -1,0 +1,5 @@
+[toolchain]
+channel = "1.100.1"
+components = ["rustfmt", "clippy"]
+# scripts/check.sh builds and tests for these targets.
+targets = ["thumbv7em-none-eabihf", "wasm32-unknown-unknown", "wasm32-wasip1"]

@@ -1,0 +1,5 @@
+error: expected the pattern as a string literal: the derive compiles it when the crate builds
+ --> tests/ui/runtime_pattern.rs:3:9
+  |
+3 | #[regex(P)]
+  |         ^

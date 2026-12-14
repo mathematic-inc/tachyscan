@@ -1,0 +1,313 @@
+# Hand-written cases. Each entry is compiled as a text matcher unless
+# `bytes = true`. `haystacks` are searched in addition to the generated ones.
+
+[[case]]
+pattern = "(a|ab)"
+haystacks = ["ab", "aab", "b"]
+
+[[case]]
+pattern = "a*a"
+haystacks = ["a", "aaa", ""]
+
+[[case]]
+pattern = '\A(?<site>[A-Z]{2})-(?<seq>[0-9]+)(?:/(?<part>[a-z]*))?\z'
+haystacks = ["US-0042/", "US-0042", "US-0042/ab", "U-1", "US-/x"]
+
+[[case]]
+pattern = '\bchew\b'
+haystacks = ["eschew", "chew", "a chew b", "chewing"]
+
+[[case]]
+pattern = ""
+haystacks = ["é", "", "aé€😀"]
+
+[[case]]
+pattern = "(?mR)^a$"
+haystacks = ["a\r\na\na\ra", "\r\n", "a\r", "\ra\r\n"]
+
+[[case]]
+pattern = "(?m)^$"
+haystacks = ["\r\n\n\r", "a\n\nb", ""]
+
+[[case]]
+pattern = "(?mR)$"
+haystacks = ["\r\n", "a\r\nb\rc\n", ""]
+
+[[case]]
+pattern = '\bδ\w*\b'
+haystacks = ["αδελφός δόξα", "δ", "xδy δ"]
+
+[[case]]
+pattern = '\B'
+haystacks = ["αβ γ", "ab", "é"]
+
+[[case]]
+pattern = '(?-u:\xFF)+'
+bytes = true
+haystacks = ["\\xFF\\xFFa\\xFF", "abc"]
+
+[[case]]
+pattern = '(?-u:[\x80-\xFF])(?-u:\b)'
+bytes = true
+haystacks = ["\\xC3\\xA9a", "\\x80 a"]
+
+[[case]]
+pattern = "(a)|(b)|()"
+haystacks = ["ab", "", "c"]
+
+[[case]]
+pattern = "(a*)*"
+haystacks = ["b", "aa", ""]
+
+[[case]]
+pattern = "(a*)+$"
+haystacks = ["b", "aab"]
+
+[[case]]
+pattern = "(|a)*"
+haystacks = ["aa", ""]
+
+[[case]]
+pattern = "(a+?)(a*?)"
+haystacks = ["aaa"]
+
+[[case]]
+pattern = ".*[^A-Z]|[A-Z]"
+haystacks = ["AAAAAAAAAAAA", "AAAAb"]
+
+[[case]]
+pattern = "a|aa"
+haystacks = ["aa"]
+
+[[case]]
+pattern = "aa|a"
+haystacks = ["aa"]
+
+[[case]]
+pattern = "(?i)straße"
+haystacks = ["STRASSE", "Straße", "STRAẞE"]
+
+[[case]]
+pattern = "(?i)k"
+haystacks = ["K", "k", "\u212A"]
+
+[[case]]
+pattern = '[\p{Greek}--\p{Ll}]+'
+haystacks = ["ΑΒγδΕ", "abc"]
+
+[[case]]
+pattern = "[a-z&&[^aeiou]]+"
+haystacks = ["hello world"]
+
+[[case]]
+pattern = "[[:alpha:]~~[a-c]]+"
+haystacks = ["abcdef"]
+
+[[case]]
+pattern = '\p{Lu}\p{Ll}*'
+haystacks = ["Élan Ωmega"]
+
+[[case]]
+pattern = '(?x) a # comment\n b'
+haystacks = ["ab", "a b"]
+
+[[case]]
+pattern = "(?U)a+"
+haystacks = ["aaa"]
+
+[[case]]
+pattern = "(?s:.)(?-s:.)"
+haystacks = ["\n\n", "a\nb"]
+
+[[case]]
+pattern = '\b{start}\w+\b{end}'
+haystacks = ["hi there", "élan"]
+
+[[case]]
+pattern = '\b{start-half}x\b{end-half}'
+haystacks = ["x yx x", "x"]
+
+[[case]]
+pattern = "(?<type>a)(?<self>b)(?<a.b>c)(?<a_b>d)(?<__slots>e)"
+haystacks = ["abcde"]
+
+[[case]]
+pattern = "(?<ä>x)(?<ö>y)"
+haystacks = ["xy"]
+
+[[case]]
+pattern = '\d{3,5}?'
+haystacks = ["123456"]
+
+[[case]]
+pattern = "x{2}y{0}z{1,}"
+haystacks = ["xxzz", "xxy"]
+
+[[case]]
+pattern = "^"
+haystacks = ["abc"]
+
+[[case]]
+pattern = "$"
+haystacks = ["abc", "a\n"]
+
+[[case]]
+pattern = '\Aa\z|b'
+haystacks = ["a", "ab", "b"]
+
+[[case]]
+pattern = '[^\n]'
+haystacks = ["é\n€"]
+
+[[case]]
+pattern = "."
+bytes = true
+haystacks = ["\\xFF\\xC3\\xA9", "\\x80"]
+
+[[case]]
+pattern = "(?-u)."
+bytes = true
+haystacks = ["\\xFF\\xC3\\xA9", "\\n"]
+
+[[case]]
+pattern = "foo(bar)?baz"
+haystacks = ["foobaz foobarbaz", "foobarbazfoobaz"]
+
+[[case]]
+pattern = "(?:a|b|c|d|e|f|g|h)+xyz"
+haystacks = ["abcdefghxyz", "hhhhxy", "xyzaxyz"]
+
+[[case]]
+pattern = "hello|world|help|wor"
+haystacks = ["say hello to the world", "worl help"]
+
+[[case]]
+pattern = "[A-Z]{2}[0-9]{4}"
+haystacks = ["xxAB1234yy", "AB123", "ab1234AB12345"]
+
+[[case]]
+pattern = '\A[A-Z]{2}[0-9]{4}\z'
+haystacks = ["AB1234", "AB12345", "A1234"]
+
+[[case]]
+pattern = '(\w+)@(\w+)\.com'
+haystacks = ["mail bob@example.com and amy@test.com", "@.com"]
+
+[[case]]
+pattern = '(?m)^(\w+):\s*(.*)$'
+haystacks = ["key: value\r\nother:  x\n:bad"]
+
+[[case]]
+pattern = '(?R)(?m)^\w+$'
+haystacks = ["a\r\nb\r\n"]
+
+[[case]]
+line_terminator = 0
+pattern = "(?m)^x$"
+haystacks = ["x\u0000x\nx", "\u0000x\u0000"]
+
+[[case]]
+case_insensitive = true
+pattern = "ab[c-e]"
+haystacks = ["ABC aBd abE"]
+
+[[case]]
+pattern = '\x{1F600}+|\u00e9'
+haystacks = ["😀😀é", "e\u0301"]
+
+[[case]]
+pattern = '[\u0000-\x{10FFFF}]'
+haystacks = ["a😀"]
+
+[[case]]
+pattern = "(a)(?:b(c)|d(e))*"
+haystacks = ["abcbdbc", "abd"]
+
+[[case]]
+pattern = "((a)|b)+"
+haystacks = ["ab", "ba", "aab"]
+
+[[case]]
+pattern = "(a?)((ab)?)(b?)"
+haystacks = ["ab"]
+
+[[case]]
+pattern = "(?:(a)|b)(?:(c)|d)"
+haystacks = ["ad", "bc", "bd"]
+
+[[case]]
+pattern = '[0-9]+(?:\.[0-9]+)?'
+haystacks = ["1.5 22 3. .4"]
+
+[[case]]
+pattern = '\$\d+'
+haystacks = ["$12 $ $3"]
+
+# Inner literal searches: the literal is found first, then the prefix in
+# reverse, then the match forward.
+[[case]]
+pattern = '(\w+)@(\w+)\.(\w+)'
+haystacks = ["a@b.c", "a@@b.c x@y.z", "@@@@a@b.cc", "aaaa@bbbb", "señor@straße.com", "x@y.z@w.q", "a@b@c.d"]
+
+[[case]]
+pattern = '\w+@\w+\.com'
+haystacks = ["a@aaaaaaaaaaaaaaaa@aaaaaaa@aaaa.com", "@.com a@b.co a@b.com", "a@b.coma@c.com"]
+
+[[case]]
+pattern = '\w+\s+Holmes\w*'
+haystacks = ["Sherlock Holmes", "a  Holmes Holmesb", "Holmes Holmes Holmes", "x\tHolmesHolmes"]
+
+[[case]]
+pattern = '\s[A-Za-z]{0,12}ing'
+haystacks = [" sing ring", "ing ing", " xing\ting", " abcdefghijklming", " abcdefghijklmning"]
+
+[[case]]
+pattern = "[a-z]{3}@x"
+haystacks = ["abc@x", "ab@x", "abcd@xabc@x", "@x@x"]
+
+[[case]]
+pattern = '\b\w+@\w+\b'
+haystacks = ["a@b", "é@b x@y", "ab@cd@ef", "@a@"]
+
+[[case]]
+pattern = "[a-z][0-9]+(?:Holmes|Watson)"
+haystacks = ["a12Holmes b3Watson Holmes c4Hx d5W", "a1Watso b2Holme c3Holmes", "1Holmes aa1Watson", "a1WatsonHolmes"]
+
+# Assertions and one class repetition before the literal, which the class
+# can hold: the reverse scan from a candidate reaches back to the start.
+[[case]]
+pattern = '(?-u)\b[0-9]{1,3}\.[0-9]{1,3}\b'
+haystacks = ["1.2", "1234.5 12.345", "a1.2 1.2a 1.2.3", "1.2.3.4", ". .5 5. 1..2", "9999.9999 99.9"]
+
+[[case]]
+pattern = '(?-u)\b[a-z]+ing\b'
+haystacks = ["sing ring", "inging", "ingsing x", "kingdom king", "ing", "aing.bing_cing", "singing  ingx"]
+
+[[case]]
+pattern = "[a-z@]+@x"
+haystacks = ["a@x", "a@x@x", "@@x", "a@ya@x", "@x @xa@x", "x@x@y@x"]
+
+[[case]]
+pattern = '[a-z@]+\B@x'
+haystacks = ["a@x", "@@x", "a@x@x", "a @x", "ab@x@@x"]
+
+[[case]]
+pattern = '\b[a-z]{2,4}ab'
+haystacks = ["abab", "aabab", "abababab", "xab ab cab", "aaaaab", "ab abab"]
+
+# A reverse scan from the end of the haystack finds every span.
+[[case]]
+pattern = '\w+\z'
+haystacks = ["", "abc", "ab cd", "ab cd ", "é ñx", "  "]
+
+[[case]]
+pattern = '[a-z]+\.txt\z'
+haystacks = ["a.txt", "x.txt.txt", "a.txt b.txtx", ".txt", "A.txt", "ab.txt\n"]
+
+[[case]]
+pattern = '(a|ab)(c|bcd)?\z'
+haystacks = ["abcd", "abc", "ab", "a", "xabcdabcd", "abcde"]
+
+[[case]]
+pattern = '\b\w*\z'
+haystacks = ["", "a", "a b", "a b ", "é", "x é"]

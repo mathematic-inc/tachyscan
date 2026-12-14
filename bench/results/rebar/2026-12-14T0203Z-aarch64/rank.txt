@@ -1,0 +1,19 @@
+Engine              Version            Geometric mean of speed ratios  Benchmark count
+------              -------            ------------------------------  ---------------
+tachyscan           2026.12.0          1.03                            34
+resharp             0.8.0              3.68                            34
+rust/regex          1.12.4             5.32                            52
+pcre2/jit           10.47 2025-10-21   6.71                            45
+dotnet/compiled     10.0.16            8.32                            44
+hyperscan           5.4.14 2026-12-14  10.58                           35
+dotnet/nobacktrack  10.0.16            13.60                           35
+javascript/v8       26.15.0            16.34                           32
+regress             0.9.1              21.52                           41
+d/ldc/std-regex     2.113              26.76                           31
+go/regexp           1.27.5             42.28                           41
+python/re           3.15.2             45.96                           44
+pcre2               10.47 2025-10-21   46.08                           43
+perl                5.38.2             53.80                           33
+rust/regex/lite     0.1.9              59.82                           38
+java/hotspot        27.0.1.1+4         62.01                           34
+python/regex        2026.12.10         63.16                           45

@@ -1,0 +1,15 @@
+pattern: "\\b\\w+\\b"
+kind: Text
+groups: 1 (names: [None])
+always set: [true]
+utf8 empty-match rule: false
+main: nfa 323 states
+main: backends: bool=dfa-code span=dfa-code (fwd) captures=the span
+decisions:
+  - nfa: 325 states (323 reachable from the anchored start), 18332 bytes, 2 capture slots
+  - main: DFAs over code points: 5 symbols
+  - main: DFA 6 states, 5 symbols, 10 arms, 8101 table bytes -> executable code (<= 128 states and <= 2048 arms)
+  - main reverse: DFA 4 states, 5 symbols, 6 arms, 8089 table bytes -> executable code (<= 128 states and <= 2048 arms)
+  - main: structural code not applicable: assertion WordUnicode is not at a fixed place
+  - main: no prefilter: no short set of prefix literals, or anchored
+  - main: each match starts where the forward DFA leaves its start states: spans need no reverse DFA

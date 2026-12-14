@@ -1,0 +1,12 @@
+version = 1
+
+[git]
+short_tags = "tachyscan"
+
+[changelog]
+release_date_timezone = "UTC"
+
+[packages]
+ignore_unpublished = true
+# The three crates share the workspace version.
+fixed = [["cargo/tachyscan", "cargo/tachyscan_compiler", "cargo/tachyscan_macros"]]

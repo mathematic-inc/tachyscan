@@ -1,0 +1,14 @@
+[package]
+name = "tachyscan_fixture_cross_def"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Defines pattern types through a renamed dependency, for use by another crate."
+license.workspace = true
+publish = false
+
+[dependencies]
+nr = { package = "tachyscan", path = "../../crates/tachyscan" }
+
+[lints]
+workspace = true

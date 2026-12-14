@@ -1,0 +1,13 @@
+error: pattern bytes 8..11 (line 2, column 5): regex parse error:
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+       1: abc
+       2: def[z-a]
+              ^^^
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+       error: invalid character class range, the start must be <= the end
+ --> tests/ui/multiline_position.rs:2:9
+  |
+2 |   #[regex("abc
+  |  _________^
+3 | | def[z-a]")]
+  | |_________^

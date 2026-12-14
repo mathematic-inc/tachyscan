@@ -1,0 +1,5 @@
+error: no automaton fits the pattern. The DFAs do not answer every search (dfa_size_limit = 1 bytes), and the bit-set automaton does not apply: over bytes: 602 positions; the limit is 512
+ --> tests/ui/no_automaton_fits.rs:4:9
+  |
+4 | #[regex(r"[ab]*a[ab]{600}", dfa_size_limit = 1)]
+  |         ^^^^^^^^^^^^^^^^^^

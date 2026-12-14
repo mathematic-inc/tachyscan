@@ -1,0 +1,5 @@
+error: the pattern exceeds the compilation admission limit: heap usage during NFA compilation exceeded limit of 1000. The limit is size_limit = 1000 bytes of NFA; raise it with `size_limit = N`.
+ --> tests/ui/size_limit.rs:2:9
+  |
+2 | #[regex(r"\w{100}", size_limit = 1000)]
+  |         ^^^^^^^^^^

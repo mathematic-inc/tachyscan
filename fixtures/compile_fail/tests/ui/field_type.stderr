@@ -1,0 +1,32 @@
+error[E0277]: `&'h [u8]` cannot hold a group of a text pattern
+ --> tests/ui/field_type.rs:3:14
+  |
+3 | struct R<'h>(&'h [u8], String);
+  |              ^^^^^^^^ not a group field
+  |
+  = help: the trait `tachyscan::__private::Group<'h>` is not implemented for `&'h [u8]`
+  = note: a field of `#[derive(tachyscan::Regex)]` is `&'h str` or `Match<'h>`, or an `Option` of one
+  = note: `&'h [u8]` implements similarly named trait `tachyscan::__private::BytesGroup`, but not `tachyscan::__private::Group<'h>`
+help: the following other types implement trait `tachyscan::__private::Group<'h>`
+ --> $WORKSPACE/crates/tachyscan/src/regex/string.rs
+  |
+  | impl<'h> Group<'h> for &'h str {
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&'h str`
+...
+  | impl<'h> Group<'h> for Match<'h> {
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `tachyscan::Match<'h>`
+
+error[E0277]: `String` cannot hold a group of a text pattern
+ --> tests/ui/field_type.rs:3:24
+  |
+3 | struct R<'h>(&'h [u8], String);
+  |                        ^^^^^^ not a group field
+  |
+  = note: a field of `#[derive(tachyscan::Regex)]` is `&'h str` or `Match<'h>`, or an `Option` of one
+help: the trait `Group<'h>` is not implemented for `String`
+      but trait `Group<'_>` is implemented for `&str`
+ --> $WORKSPACE/crates/tachyscan/src/regex/string.rs
+  |
+  | impl<'h> Group<'h> for &'h str {
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  = help: for that trait implementation, expected `&str`, found `String`

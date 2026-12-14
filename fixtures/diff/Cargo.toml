@@ -1,0 +1,29 @@
+[package]
+name = "tachyscan_fixture_diff"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Differential tests: the shard crates' pattern types against regex."
+license.workspace = true
+publish = false
+
+[lib]
+doctest = false
+test = false
+
+[dependencies]
+tachyscan = { path = "../../crates/tachyscan" }
+
+[dev-dependencies]
+regex = { workspace = true, features = ["perf", "std", "unicode"] }
+tachyscan_fixture_diff_s0 = { path = "shards/s0" }
+tachyscan_fixture_diff_s1 = { path = "shards/s1" }
+tachyscan_fixture_diff_s2 = { path = "shards/s2" }
+tachyscan_fixture_diff_s3 = { path = "shards/s3" }
+tachyscan_fixture_diff_s4 = { path = "shards/s4" }
+tachyscan_fixture_diff_s5 = { path = "shards/s5" }
+tachyscan_fixture_diff_s6 = { path = "shards/s6" }
+tachyscan_fixture_diff_s7 = { path = "shards/s7" }
+
+[lints]
+workspace = true

@@ -1,0 +1,8 @@
+error: pattern bytes 2..7 (line 1, column 3): regex parse error:
+           ((((a))))
+             ^^^^^
+       error: exceed the maximum number of nested parentheses/brackets (2)
+ --> tests/ui/nest_limit.rs:2:9
+  |
+2 | #[regex("((((a))))", nest_limit = 2)]
+  |         ^^^^^^^^^^^

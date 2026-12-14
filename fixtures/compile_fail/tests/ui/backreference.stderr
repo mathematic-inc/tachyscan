@@ -1,0 +1,8 @@
+error: pattern bytes 3..5 (line 1, column 4): regex parse error:
+           (a)\1
+              ^^
+       error: backreferences are not supported
+ --> tests/ui/backreference.rs:2:9
+  |
+2 | #[regex(r"(a)\1")]
+  |         ^^^^^^^^

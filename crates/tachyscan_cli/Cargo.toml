@@ -1,0 +1,21 @@
+[package]
+name = "tachyscan_cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Inspection command for tachyscan: explain plans and emit generated Rust."
+repository.workspace = true
+license.workspace = true
+publish = false
+
+[[bin]]
+name = "tachyscan"
+path = "src/main.rs"
+
+[dependencies]
+proc-macro2.workspace = true
+quote.workspace = true
+tachyscan_compiler.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,5 @@
+error: tuple field 2 holds group 3, but the pattern has 2 groups after group 0
+ --> tests/ui/tuple_field_without_group.rs:3:33
+  |
+3 | struct Kv<'h>(&'h str, &'h str, &'h str);
+  |                                 ^^^^^^^

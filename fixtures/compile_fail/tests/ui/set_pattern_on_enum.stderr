@@ -1,0 +1,5 @@
+error: each pattern goes on its variant; the enum holds only the options
+ --> tests/ui/set_pattern_on_enum.rs:2:9
+  |
+2 | #[regex("a")]
+  |         ^^^

@@ -1,0 +1,5 @@
+error: `#[derive(Regex)]` needs a struct whose fields hold the groups; derive `RegexSet` on an enum
+ --> tests/ui/derive_on_enum.rs:3:6
+  |
+3 | enum R {
+  |      ^

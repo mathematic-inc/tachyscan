@@ -1,0 +1,8 @@
+error: pattern bytes 5..9 (line 1, column 6): regex parse error:
+           (?-u:\xFF)
+                ^^^^
+       error: pattern can match invalid UTF-8
+ --> tests/ui/invalid_utf8_in_text.rs:2:9
+  |
+2 | #[regex(r"(?-u:\xFF)")]
+  |         ^^^^^^^^^^^^^

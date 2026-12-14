@@ -1,0 +1,14 @@
+[package]
+name = "tachyscan_fixture_cross_use"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Uses pattern types from another crate without depending on tachyscan."
+license.workspace = true
+publish = false
+
+[dev-dependencies]
+tachyscan_fixture_cross_def = { path = "../cross_def" }
+
+[lints]
+workspace = true

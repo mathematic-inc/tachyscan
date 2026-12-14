@@ -1,0 +1,5 @@
+error: the pattern has no group 3: its groups are 0 to 2
+ --> tests/ui/group_index.rs:4:13
+  |
+4 |     #[group(3)]
+  |             ^

@@ -1,0 +1,5 @@
+error: a variant of a pattern set has no fields
+ --> tests/ui/set_variant_fields.rs:4:6
+  |
+4 |     A(u8),
+  |      ^^^^

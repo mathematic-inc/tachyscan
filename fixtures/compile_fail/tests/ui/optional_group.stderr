@@ -1,0 +1,5 @@
+error: group 2 (`time`) can be absent from a match: use `Option<&'h str>`
+ --> tests/ui/optional_group.rs:5:11
+  |
+5 |     time: &'h str,
+  |           ^^^^^^^

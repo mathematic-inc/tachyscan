@@ -1,0 +1,33 @@
+amends
+  "package://github.com/mathematic-inc/toolconfig/releases/download/v2026.12.0/toolconfig@2026.12.0#/ToolConfig.pkl"
+
+root = true
+
+toolconfig {
+  `extends` =
+    List(new Repository {
+      git = "https://github.com/mathematic-inc/toolconfig-config.git"
+      rev = "2596ab5e899d189899f5c03abf92b989780a28af"
+      path = "profiles/org/.toolconfig.pkl"
+    })
+}
+
+sections {
+  ["*"] {
+    // The fixtures and the benchmarks are not published and take the workspace crates by path.
+    `cargo-deny` { bans { ["allow-wildcard-paths"] = true } }
+    typos {
+      ["default"] {
+        // Test haystacks, and a misspelled group name that a compile-fail test needs.
+        ["extend-words"] {
+          ["abd"] = "abd"
+          ["ba"] = "ba"
+          ["worl"] = "worl"
+          ["yaer"] = "yaer"
+        }
+        // Hyperscan's flag for the start of a match.
+        ["extend-identifiers"] { ["HS_FLAG_SOM_LEFTMOST"] = "HS_FLAG_SOM_LEFTMOST" }
+      }
+    }
+  }
+}

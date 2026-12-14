@@ -1,0 +1,15 @@
+[package]
+name = "tachyscan_fixture_compile_fail"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Checks the compile-time diagnostics."
+license.workspace = true
+publish = false
+
+[dev-dependencies]
+tachyscan = { path = "../../crates/tachyscan" }
+trybuild = "=1.0.127"
+
+[lints]
+workspace = true

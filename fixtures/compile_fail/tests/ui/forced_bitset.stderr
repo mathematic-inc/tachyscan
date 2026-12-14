@@ -1,0 +1,5 @@
+error: backend = "bitset" was forced, but the bit-set automaton does not apply: over code points: 2500 positions; the limit is 512; over bytes: 37524 positions; the limit is 512
+ --> tests/ui/forced_bitset.rs:4:9
+  |
+4 | #[regex(r"^.{1,2500}", backend = "bitset")]
+  |         ^^^^^^^^^^^^^

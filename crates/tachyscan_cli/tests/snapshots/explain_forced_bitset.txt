@@ -1,0 +1,13 @@
+pattern: "a+b"
+kind: Text
+groups: 1 (names: [None])
+always set: [true]
+utf8 empty-match rule: false
+main: nfa 6 states
+main: backends: bool=bitset span=bitset captures=the span
+decisions:
+  - nfa: 8 states (6 reachable from the anchored start), 756 bytes, 2 capture slots
+  - main: forward DFA skipped: backend forced to bitset
+  - main: bit-set automaton applies: 2 positions over bytes, 1 contexts, 0 positions whose closure depends on the context
+  - main: prefilter: memchr for the first bytes "a"
+  - main: the bit-set span search skips to where a match can start before the next required literal: memchr for the first bytes "b"

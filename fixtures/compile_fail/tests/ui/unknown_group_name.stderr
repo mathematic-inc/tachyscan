@@ -1,0 +1,5 @@
+error: the pattern has no group named `yaer`; its named groups are `y`, `m`. Name another group with `#[group(...)]`
+ --> tests/ui/unknown_group_name.rs:4:5
+  |
+4 |     yaer: &'h str,
+  |     ^^^^

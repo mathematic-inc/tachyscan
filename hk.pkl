@@ -1,0 +1,13 @@
+amends ".hk/org.pkl"
+
+// `corpus/upstream` is regex's test suite, copied unchanged. `bench/results` holds the recorded
+// output of benchmark runs.
+exclude = super.exclude + List("corpus/upstream/**", "bench/results/**")
+
+steps {
+  ["cargo-lockfile"] = new Step {
+    glob = List("Cargo.toml", "Cargo.lock", "**/Cargo.toml")
+    check = "cargo metadata --locked --format-version 1 --all-features > /dev/null"
+    profiles = List("slow")
+  }
+}

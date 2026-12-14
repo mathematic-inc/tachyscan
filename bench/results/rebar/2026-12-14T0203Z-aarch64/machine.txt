@@ -1,0 +1,19 @@
+date: 2026-12-14T02:10:11Z
+os: Linux 7.0.0-1021-aws aarch64
+cpu: Neoverse-V2, 8 CPUs
+machine: m8g.2xlarge
+rustc: rustc 1.100.1 (20ddd0171 2026-11-25)
+libhs: 5.4.14
+abseil: 20260817
+icu: 74.2
+node: v26.15.0
+go: go version go1.27.5 linux/arm64
+java: openjdk version "27.0.1.1" 2026-11-17
+dotnet: 10.0.405
+ldc: LDC - the LLVM D compiler (1.43.0):
+perl: v5.38.2
+python: Python 3.15.2
+rebar: ieviev/rebar f6e6f569cc847c16eb654d8349ca8fcb28fe2012 with BurntSushi/rebar 463d00f31887e84c38467805b9e3122c314b9521 merged
+tachyscan: the commit that adds this directory
+load average at start: 0.24 1.41 1.68
+load average at end: 1.04 1.04 1.01

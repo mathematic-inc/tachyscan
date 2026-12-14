@@ -1,0 +1,14 @@
+[package]
+name = "tachyscan_rebar_check"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Compiles each pattern of rebar's benchmarks and writes the derives of the tachyscan runner."
+license.workspace = true
+publish = false
+
+[dependencies]
+tachyscan_compiler.workspace = true
+
+[lints]
+workspace = true

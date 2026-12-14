@@ -1,0 +1,8 @@
+error: pattern bytes 2..3 (line 1, column 3): regex parse error:
+           ab(c
+             ^
+       error: unclosed group
+ --> tests/ui/unclosed_group.rs:2:9
+  |
+2 | #[regex("ab(c")]
+  |         ^^^^^^

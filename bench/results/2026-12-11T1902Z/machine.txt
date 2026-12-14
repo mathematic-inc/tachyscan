@@ -1,0 +1,9 @@
+date: 2026-12-11T19:02:15Z
+commit: the commit that adds this directory
+rustc: rustc 1.100.1 (20ddd0171 2026-11-25)
+os: Linux 7.0.0-1021-aws aarch64
+cpu: Neoverse-V2, 8 CPUs
+machine: m8g.2xlarge
+profile: release (opt-level 3, debug 1), features: std hyperscan
+libhs: 5.4.14
+load average at start: 0.60, 1.19, 0.93

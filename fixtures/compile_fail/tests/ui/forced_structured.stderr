@@ -1,0 +1,5 @@
+error: backend = "structured" was forced, but the pattern does not fit the structural rules
+ --> tests/ui/forced_structured.rs:2:9
+  |
+2 | #[regex("a+", backend = "structured")]
+  |         ^^^^

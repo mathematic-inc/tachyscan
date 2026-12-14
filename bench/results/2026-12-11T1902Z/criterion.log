@@ -1,0 +1,534 @@
+    Finished `bench` profile [optimized + debuginfo] target(s) in 0.03s
+     Running unittests src/lib.rs (target/release/build/tachyscan_bench/11b0f7ed33ee6462/out/tachyscan_bench-11b0f7ed33ee6462)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running benches/compare.rs (target/release/build/tachyscan_bench/a1797e72327d2bd5/out/compare-a1797e72327d2bd5)
+Gnuplot not found, using plotters backend
+Benchmarking captures_config/tachyscan
+Benchmarking captures_config/tachyscan: Warming up for 3.0000 s
+Benchmarking captures_config/tachyscan: Collecting 20 samples in estimated 5.1338 s (630 iterations)
+Benchmarking captures_config/tachyscan: Analyzing
+captures_config/tachyscan
+                        time:   [8.1089 ms 8.1273 ms 8.1470 ms]
+                        thrpt:  [122.74 MiB/s 123.04 MiB/s 123.32 MiB/s]
+Benchmarking captures_config/tachyscan-bitset
+Benchmarking captures_config/tachyscan-bitset: Warming up for 3.0000 s
+Benchmarking captures_config/tachyscan-bitset: Collecting 20 samples in estimated 8.9681 s (420 iterations)
+Benchmarking captures_config/tachyscan-bitset: Analyzing
+captures_config/tachyscan-bitset
+                        time:   [21.300 ms 21.311 ms 21.321 ms]
+                        thrpt:  [46.903 MiB/s 46.925 MiB/s 46.948 MiB/s]
+Benchmarking captures_config/regex
+Benchmarking captures_config/regex: Warming up for 3.0000 s
+
+Warning: Unable to complete 20 samples in 5.0s. You may wish to increase target time to 6.0s, enable flat sampling, or reduce sample count to 10.
+Benchmarking captures_config/regex: Collecting 20 samples in estimated 5.9600 s (210 iterations)
+Benchmarking captures_config/regex: Analyzing
+captures_config/regex   time:   [28.377 ms 28.383 ms 28.390 ms]
+                        thrpt:  [35.224 MiB/s 35.233 MiB/s 35.240 MiB/s]
+
+Benchmarking captures_email/tachyscan
+Benchmarking captures_email/tachyscan: Warming up for 3.0000 s
+Benchmarking captures_email/tachyscan: Collecting 20 samples in estimated 5.0362 s (11k iterations)
+Benchmarking captures_email/tachyscan: Analyzing
+captures_email/tachyscan
+                        time:   [457.54 µs 457.87 µs 458.39 µs]
+                        thrpt:  [2.1304 GiB/s 2.1329 GiB/s 2.1344 GiB/s]
+Benchmarking captures_email/tachyscan-bitset
+Benchmarking captures_email/tachyscan-bitset: Warming up for 3.0000 s
+Benchmarking captures_email/tachyscan-bitset: Collecting 20 samples in estimated 5.1121 s (4410 iterations)
+Benchmarking captures_email/tachyscan-bitset: Analyzing
+captures_email/tachyscan-bitset
+                        time:   [1.1558 ms 1.1575 ms 1.1588 ms]
+                        thrpt:  [862.94 MiB/s 863.94 MiB/s 865.20 MiB/s]
+Benchmarking captures_email/regex
+Benchmarking captures_email/regex: Warming up for 3.0000 s
+Benchmarking captures_email/regex: Collecting 20 samples in estimated 5.0120 s (4620 iterations)
+Benchmarking captures_email/regex: Analyzing
+captures_email/regex    time:   [1.0873 ms 1.0927 ms 1.1000 ms]
+                        thrpt:  [909.13 MiB/s 915.18 MiB/s 919.70 MiB/s]
+Found 5 outliers among 20 measurements (25.00%)
+  4 (20.00%) low severe
+  1 (5.00%) high mild
+
+Benchmarking find_email/tachyscan
+Benchmarking find_email/tachyscan: Warming up for 3.0000 s
+Benchmarking find_email/tachyscan: Collecting 20 samples in estimated 5.0419 s (15k iterations)
+Benchmarking find_email/tachyscan: Analyzing
+find_email/tachyscan    time:   [329.42 µs 329.70 µs 330.07 µs]
+                        thrpt:  [2.9587 GiB/s 2.9620 GiB/s 2.9645 GiB/s]
+Found 2 outliers among 20 measurements (10.00%)
+  2 (10.00%) low mild
+Benchmarking find_email/regex
+Benchmarking find_email/regex: Warming up for 3.0000 s
+Benchmarking find_email/regex: Collecting 20 samples in estimated 5.0427 s (10k iterations)
+Benchmarking find_email/regex: Analyzing
+find_email/regex        time:   [485.30 µs 485.87 µs 486.44 µs]
+                        thrpt:  [2.0076 GiB/s 2.0100 GiB/s 2.0123 GiB/s]
+Found 2 outliers among 20 measurements (10.00%)
+  2 (10.00%) low mild
+
+Benchmarking set_lines/tachyscan
+Benchmarking set_lines/tachyscan: Warming up for 3.0000 s
+Benchmarking set_lines/tachyscan: Collecting 20 samples in estimated 5.2408 s (3780 iterations)
+Benchmarking set_lines/tachyscan: Analyzing
+set_lines/tachyscan     time:   [1.3843 ms 1.3848 ms 1.3856 ms]
+                        thrpt:  [721.72 MiB/s 722.10 MiB/s 722.41 MiB/s]
+Benchmarking set_lines/regex
+Benchmarking set_lines/regex: Warming up for 3.0000 s
+
+Warning: Unable to complete 20 samples in 5.0s. You may wish to increase target time to 7.6s, enable flat sampling, or reduce sample count to 10.
+Benchmarking set_lines/regex: Collecting 20 samples in estimated 7.5725 s (210 iterations)
+Benchmarking set_lines/regex: Analyzing
+set_lines/regex         time:   [36.461 ms 36.620 ms 36.837 ms]
+                        thrpt:  [27.146 MiB/s 27.308 MiB/s 27.427 MiB/s]
+Found 4 outliers among 20 measurements (20.00%)
+  4 (20.00%) low severe
+
+Benchmarking set_lines_ascii/tachyscan
+Benchmarking set_lines_ascii/tachyscan: Warming up for 3.0000 s
+Benchmarking set_lines_ascii/tachyscan: Collecting 20 samples in estimated 5.0023 s (3780 iterations)
+Benchmarking set_lines_ascii/tachyscan: Analyzing
+set_lines_ascii/tachyscan
+                        time:   [1.3203 ms 1.3209 ms 1.3216 ms]
+                        thrpt:  [756.68 MiB/s 757.09 MiB/s 757.42 MiB/s]
+Benchmarking set_lines_ascii/regex
+Benchmarking set_lines_ascii/regex: Warming up for 3.0000 s
+Benchmarking set_lines_ascii/regex: Collecting 20 samples in estimated 5.6991 s (1260 iterations)
+Benchmarking set_lines_ascii/regex: Analyzing
+set_lines_ascii/regex   time:   [4.5255 ms 4.5272 ms 4.5293 ms]
+                        thrpt:  [220.79 MiB/s 220.89 MiB/s 220.97 MiB/s]
+Found 1 outliers among 20 measurements (5.00%)
+  1 (5.00%) low mild
+Benchmarking set_lines_ascii/hyperscan
+Benchmarking set_lines_ascii/hyperscan: Warming up for 3.0000 s
+Benchmarking set_lines_ascii/hyperscan: Collecting 20 samples in estimated 5.4892 s (1890 iterations)
+Benchmarking set_lines_ascii/hyperscan: Analyzing
+set_lines_ascii/hyperscan
+                        time:   [2.9024 ms 2.9034 ms 2.9045 ms]
+                        thrpt:  [344.30 MiB/s 344.42 MiB/s 344.54 MiB/s]
+
+Benchmarking full_match_ids/hand
+Benchmarking full_match_ids/hand: Warming up for 3.0000 s
+Benchmarking full_match_ids/hand: Collecting 100 samples in estimated 5.0588 s (333k iterations)
+Benchmarking full_match_ids/hand: Analyzing
+full_match_ids/hand     time:   [15.369 µs 15.431 µs 15.495 µs]
+                        thrpt:  [3.7599 GiB/s 3.7755 GiB/s 3.7906 GiB/s]
+Benchmarking full_match_ids/tachyscan
+Benchmarking full_match_ids/tachyscan: Warming up for 3.0000 s
+Benchmarking full_match_ids/tachyscan: Collecting 100 samples in estimated 5.0604 s (333k iterations)
+Benchmarking full_match_ids/tachyscan: Analyzing
+full_match_ids/tachyscan
+                        time:   [15.366 µs 15.428 µs 15.493 µs]
+                        thrpt:  [3.7604 GiB/s 3.7761 GiB/s 3.7915 GiB/s]
+Benchmarking full_match_ids/tachyscan-bitset
+Benchmarking full_match_ids/tachyscan-bitset: Warming up for 3.0000 s
+Benchmarking full_match_ids/tachyscan-bitset: Collecting 100 samples in estimated 5.2321 s (56k iterations)
+Benchmarking full_match_ids/tachyscan-bitset: Analyzing
+full_match_ids/tachyscan-bitset
+                        time:   [88.457 µs 88.539 µs 88.644 µs]
+                        thrpt:  [673.00 MiB/s 673.79 MiB/s 674.42 MiB/s]
+Benchmarking full_match_ids/tachyscan-table
+Benchmarking full_match_ids/tachyscan-table: Warming up for 3.0000 s
+Benchmarking full_match_ids/tachyscan-table: Collecting 100 samples in estimated 5.1120 s (66k iterations)
+Benchmarking full_match_ids/tachyscan-table: Analyzing
+full_match_ids/tachyscan-table
+                        time:   [76.020 µs 76.086 µs 76.151 µs]
+                        thrpt:  [783.41 MiB/s 784.07 MiB/s 784.76 MiB/s]
+Found 3 outliers among 100 measurements (3.00%)
+  2 (2.00%) low mild
+  1 (1.00%) high mild
+Benchmarking full_match_ids/regex
+Benchmarking full_match_ids/regex: Warming up for 3.0000 s
+Benchmarking full_match_ids/regex: Collecting 100 samples in estimated 5.2153 s (25k iterations)
+Benchmarking full_match_ids/regex: Analyzing
+full_match_ids/regex    time:   [204.13 µs 204.50 µs 204.86 µs]
+                        thrpt:  [291.21 MiB/s 291.72 MiB/s 292.25 MiB/s]
+Found 16 outliers among 100 measurements (16.00%)
+  16 (16.00%) high mild
+Benchmarking full_match_ids/aot-table
+Benchmarking full_match_ids/aot-table: Warming up for 3.0000 s
+Benchmarking full_match_ids/aot-table: Collecting 100 samples in estimated 5.1677 s (30k iterations)
+Benchmarking full_match_ids/aot-table: Analyzing
+full_match_ids/aot-table
+                        time:   [166.79 µs 167.40 µs 168.17 µs]
+                        thrpt:  [354.75 MiB/s 356.38 MiB/s 357.68 MiB/s]
+Found 33 outliers among 100 measurements (33.00%)
+  16 (16.00%) low mild
+  17 (17.00%) high severe
+Benchmarking full_match_ids/safe-regex
+Benchmarking full_match_ids/safe-regex: Warming up for 3.0000 s
+Benchmarking full_match_ids/safe-regex: Collecting 100 samples in estimated 5.0480 s (212k iterations)
+Benchmarking full_match_ids/safe-regex: Analyzing
+full_match_ids/safe-regex
+                        time:   [23.823 µs 23.832 µs 23.841 µs]
+                        thrpt:  [2.4436 GiB/s 2.4446 GiB/s 2.4455 GiB/s]
+Benchmarking full_match_ids/hyperscan
+Benchmarking full_match_ids/hyperscan: Warming up for 3.0000 s
+Benchmarking full_match_ids/hyperscan: Collecting 100 samples in estimated 5.9828 s (20k iterations)
+Benchmarking full_match_ids/hyperscan: Analyzing
+full_match_ids/hyperscan
+                        time:   [296.82 µs 296.95 µs 297.08 µs]
+                        thrpt:  [200.81 MiB/s 200.90 MiB/s 200.99 MiB/s]
+
+Benchmarking ipv4_full_match/tachyscan
+Benchmarking ipv4_full_match/tachyscan: Warming up for 3.0000 s
+Benchmarking ipv4_full_match/tachyscan: Collecting 100 samples in estimated 5.0213 s (50k iterations)
+Benchmarking ipv4_full_match/tachyscan: Analyzing
+ipv4_full_match/tachyscan
+                        time:   [97.905 µs 97.972 µs 98.036 µs]
+                        thrpt:  [1.2652 GiB/s 1.2660 GiB/s 1.2669 GiB/s]
+Benchmarking ipv4_full_match/regex
+Benchmarking ipv4_full_match/regex: Warming up for 3.0000 s
+Benchmarking ipv4_full_match/regex: Collecting 100 samples in estimated 6.5147 s (20k iterations)
+Benchmarking ipv4_full_match/regex: Analyzing
+ipv4_full_match/regex   time:   [318.70 µs 319.12 µs 319.55 µs]
+                        thrpt:  [397.46 MiB/s 397.99 MiB/s 398.52 MiB/s]
+Found 16 outliers among 100 measurements (16.00%)
+  16 (16.00%) high severe
+Benchmarking ipv4_full_match/std-parse
+Benchmarking ipv4_full_match/std-parse: Warming up for 3.0000 s
+Benchmarking ipv4_full_match/std-parse: Collecting 100 samples in estimated 5.6111 s (25k iterations)
+Benchmarking ipv4_full_match/std-parse: Analyzing
+ipv4_full_match/std-parse
+                        time:   [216.87 µs 216.98 µs 217.10 µs]
+                        thrpt:  [585.03 MiB/s 585.36 MiB/s 585.65 MiB/s]
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) high mild
+Benchmarking ipv4_full_match/hand
+Benchmarking ipv4_full_match/hand: Warming up for 3.0000 s
+Benchmarking ipv4_full_match/hand: Collecting 100 samples in estimated 5.7035 s (35k iterations)
+Benchmarking ipv4_full_match/hand: Analyzing
+ipv4_full_match/hand    time:   [159.45 µs 159.60 µs 159.75 µs]
+                        thrpt:  [795.03 MiB/s 795.80 MiB/s 796.53 MiB/s]
+Found 3 outliers among 100 measurements (3.00%)
+  3 (3.00%) high mild
+Benchmarking ipv4_full_match/hyperscan
+Benchmarking ipv4_full_match/hyperscan: Warming up for 3.0000 s
+Benchmarking ipv4_full_match/hyperscan: Collecting 100 samples in estimated 6.1219 s (10k iterations)
+Benchmarking ipv4_full_match/hyperscan: Analyzing
+ipv4_full_match/hyperscan
+                        time:   [604.91 µs 605.08 µs 605.26 µs]
+                        thrpt:  [209.84 MiB/s 209.91 MiB/s 209.96 MiB/s]
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) high mild
+
+Benchmarking date_captures/hand
+Benchmarking date_captures/hand: Warming up for 3.0000 s
+Benchmarking date_captures/hand: Collecting 20 samples in estimated 5.1179 s (6720 iterations)
+Benchmarking date_captures/hand: Analyzing
+date_captures/hand      time:   [760.34 µs 761.37 µs 762.71 µs]
+                        thrpt:  [1.2804 GiB/s 1.2826 GiB/s 1.2844 GiB/s]
+Found 3 outliers among 20 measurements (15.00%)
+  2 (10.00%) low severe
+  1 (5.00%) low mild
+Benchmarking date_captures/tachyscan
+Benchmarking date_captures/tachyscan: Warming up for 3.0000 s
+Benchmarking date_captures/tachyscan: Collecting 20 samples in estimated 5.0052 s (155k iterations)
+Benchmarking date_captures/tachyscan: Analyzing
+date_captures/tachyscan time:   [32.268 µs 32.281 µs 32.299 µs]
+                        thrpt:  [30.236 GiB/s 30.252 GiB/s 30.265 GiB/s]
+Benchmarking date_captures/tachyscan-bitset
+Benchmarking date_captures/tachyscan-bitset: Warming up for 3.0000 s
+Benchmarking date_captures/tachyscan-bitset: Collecting 20 samples in estimated 5.0888 s (8400 iterations)
+Benchmarking date_captures/tachyscan-bitset: Analyzing
+date_captures/tachyscan-bitset
+                        time:   [604.91 µs 606.03 µs 607.35 µs]
+                        thrpt:  [1.6079 GiB/s 1.6114 GiB/s 1.6144 GiB/s]
+Found 4 outliers among 20 measurements (20.00%)
+  1 (5.00%) low severe
+  3 (15.00%) low mild
+Benchmarking date_captures/regex
+Benchmarking date_captures/regex: Warming up for 3.0000 s
+Benchmarking date_captures/regex: Collecting 20 samples in estimated 5.0272 s (22k iterations)
+Benchmarking date_captures/regex: Analyzing
+date_captures/regex     time:   [230.75 µs 233.22 µs 236.60 µs]
+                        thrpt:  [4.1275 GiB/s 4.1873 GiB/s 4.2322 GiB/s]
+Found 4 outliers among 20 measurements (20.00%)
+  4 (20.00%) low severe
+
+Benchmarking full_captures_dates/tachyscan
+Benchmarking full_captures_dates/tachyscan: Warming up for 3.0000 s
+Benchmarking full_captures_dates/tachyscan: Collecting 100 samples in estimated 5.0090 s (2.1M iterations)
+Benchmarking full_captures_dates/tachyscan: Analyzing
+full_captures_dates/tachyscan
+                        time:   [2.3548 µs 2.3553 µs 2.3557 µs]
+                        thrpt:  [130.75 Melem/s 130.77 Melem/s 130.80 Melem/s]
+Found 17 outliers among 100 measurements (17.00%)
+  1 (1.00%) low mild
+  16 (16.00%) high severe
+Benchmarking full_captures_dates/regex
+Benchmarking full_captures_dates/regex: Warming up for 3.0000 s
+Benchmarking full_captures_dates/regex: Collecting 100 samples in estimated 5.1047 s (182k iterations)
+Benchmarking full_captures_dates/regex: Analyzing
+full_captures_dates/regex
+                        time:   [28.361 µs 28.430 µs 28.513 µs]
+                        thrpt:  [10.802 Melem/s 10.834 Melem/s 10.860 Melem/s]
+Benchmarking full_captures_dates/safe-regex
+Benchmarking full_captures_dates/safe-regex: Warming up for 3.0000 s
+Benchmarking full_captures_dates/safe-regex: Collecting 100 samples in estimated 5.0147 s (732k iterations)
+Benchmarking full_captures_dates/safe-regex: Analyzing
+full_captures_dates/safe-regex
+                        time:   [6.8456 µs 6.8459 µs 6.8463 µs]
+                        thrpt:  [44.988 Melem/s 44.990 Melem/s 44.992 Melem/s]
+Found 11 outliers among 100 measurements (11.00%)
+  2 (2.00%) low mild
+  5 (5.00%) high mild
+  4 (4.00%) high severe
+
+Benchmarking count_literal/hand-memmem
+Benchmarking count_literal/hand-memmem: Warming up for 3.0000 s
+Benchmarking count_literal/hand-memmem: Collecting 20 samples in estimated 5.0109 s (92k iterations)
+Benchmarking count_literal/hand-memmem: Analyzing
+count_literal/hand-memmem
+                        time:   [54.685 µs 54.699 µs 54.716 µs]
+                        thrpt:  [17.848 GiB/s 17.853 GiB/s 17.858 GiB/s]
+Found 1 outliers among 20 measurements (5.00%)
+  1 (5.00%) high mild
+Benchmarking count_literal/tachyscan
+Benchmarking count_literal/tachyscan: Warming up for 3.0000 s
+Benchmarking count_literal/tachyscan: Collecting 20 samples in estimated 5.0070 s (93k iterations)
+Benchmarking count_literal/tachyscan: Analyzing
+count_literal/tachyscan time:   [53.637 µs 53.642 µs 53.649 µs]
+                        thrpt:  [18.203 GiB/s 18.205 GiB/s 18.207 GiB/s]
+Benchmarking count_literal/tachyscan-table
+Benchmarking count_literal/tachyscan-table: Warming up for 3.0000 s
+Benchmarking count_literal/tachyscan-table: Collecting 20 samples in estimated 5.0022 s (81k iterations)
+Benchmarking count_literal/tachyscan-table: Analyzing
+count_literal/tachyscan-table
+                        time:   [61.384 µs 61.401 µs 61.421 µs]
+                        thrpt:  [15.899 GiB/s 15.905 GiB/s 15.909 GiB/s]
+Benchmarking count_literal/tachyscan-bitset
+Benchmarking count_literal/tachyscan-bitset: Warming up for 3.0000 s
+Benchmarking count_literal/tachyscan-bitset: Collecting 20 samples in estimated 5.0108 s (29k iterations)
+Benchmarking count_literal/tachyscan-bitset: Analyzing
+count_literal/tachyscan-bitset
+                        time:   [173.88 µs 173.96 µs 174.02 µs]
+                        thrpt:  [5.6118 GiB/s 5.6138 GiB/s 5.6162 GiB/s]
+Found 1 outliers among 20 measurements (5.00%)
+  1 (5.00%) high mild
+Benchmarking count_literal/regex
+Benchmarking count_literal/regex: Warming up for 3.0000 s
+Benchmarking count_literal/regex: Collecting 20 samples in estimated 5.0019 s (88k iterations)
+Benchmarking count_literal/regex: Analyzing
+count_literal/regex     time:   [56.547 µs 56.569 µs 56.587 µs]
+                        thrpt:  [17.258 GiB/s 17.263 GiB/s 17.270 GiB/s]
+Found 1 outliers among 20 measurements (5.00%)
+  1 (5.00%) high mild
+Benchmarking count_literal/aot-table
+Benchmarking count_literal/aot-table: Warming up for 3.0000 s
+Benchmarking count_literal/aot-table: Collecting 20 samples in estimated 5.0392 s (23k iterations)
+Benchmarking count_literal/aot-table: Analyzing
+count_literal/aot-table time:   [218.42 µs 218.62 µs 218.93 µs]
+                        thrpt:  [4.4607 GiB/s 4.4669 GiB/s 4.4711 GiB/s]
+Benchmarking count_literal/hyperscan
+Benchmarking count_literal/hyperscan: Warming up for 3.0000 s
+Benchmarking count_literal/hyperscan: Collecting 20 samples in estimated 5.0152 s (53k iterations)
+Benchmarking count_literal/hyperscan: Analyzing
+count_literal/hyperscan time:   [91.709 µs 91.777 µs 91.870 µs]
+                        thrpt:  [10.630 GiB/s 10.641 GiB/s 10.648 GiB/s]
+
+Benchmarking count_alternation/tachyscan
+Benchmarking count_alternation/tachyscan: Warming up for 3.0000 s
+Benchmarking count_alternation/tachyscan: Collecting 20 samples in estimated 5.0086 s (17k iterations)
+Benchmarking count_alternation/tachyscan: Analyzing
+count_alternation/tachyscan
+                        time:   [283.86 µs 284.30 µs 284.72 µs]
+                        thrpt:  [3.4299 GiB/s 3.4350 GiB/s 3.4403 GiB/s]
+Found 1 outliers among 20 measurements (5.00%)
+  1 (5.00%) high mild
+Benchmarking count_alternation/tachyscan-bitset
+Benchmarking count_alternation/tachyscan-bitset: Warming up for 3.0000 s
+Benchmarking count_alternation/tachyscan-bitset: Collecting 20 samples in estimated 5.5306 s (2100 iterations)
+Benchmarking count_alternation/tachyscan-bitset: Analyzing
+count_alternation/tachyscan-bitset
+                        time:   [2.6333 ms 2.6340 ms 2.6347 ms]
+                        thrpt:  [379.56 MiB/s 379.65 MiB/s 379.75 MiB/s]
+Benchmarking count_alternation/regex
+Benchmarking count_alternation/regex: Warming up for 3.0000 s
+Benchmarking count_alternation/regex: Collecting 20 samples in estimated 5.0335 s (9870 iterations)
+Benchmarking count_alternation/regex: Analyzing
+count_alternation/regex time:   [509.03 µs 509.22 µs 509.37 µs]
+                        thrpt:  [1.9172 GiB/s 1.9178 GiB/s 1.9185 GiB/s]
+Benchmarking count_alternation/aot-table
+Benchmarking count_alternation/aot-table: Warming up for 3.0000 s
+Benchmarking count_alternation/aot-table: Collecting 20 samples in estimated 5.0218 s (1680 iterations)
+Benchmarking count_alternation/aot-table: Analyzing
+count_alternation/aot-table
+                        time:   [2.9805 ms 2.9820 ms 2.9831 ms]
+                        thrpt:  [335.22 MiB/s 335.35 MiB/s 335.51 MiB/s]
+Found 4 outliers among 20 measurements (20.00%)
+  2 (10.00%) high mild
+  2 (10.00%) high severe
+Benchmarking count_alternation/hyperscan
+Benchmarking count_alternation/hyperscan: Warming up for 3.0000 s
+Benchmarking count_alternation/hyperscan: Collecting 20 samples in estimated 5.0829 s (8820 iterations)
+Benchmarking count_alternation/hyperscan: Analyzing
+count_alternation/hyperscan
+                        time:   [566.04 µs 566.72 µs 567.65 µs]
+                        thrpt:  [1.7204 GiB/s 1.7232 GiB/s 1.7253 GiB/s]
+
+Benchmarking count_unicode_word/tachyscan
+Benchmarking count_unicode_word/tachyscan: Warming up for 3.0000 s
+Benchmarking count_unicode_word/tachyscan: Collecting 20 samples in estimated 5.1486 s (2100 iterations)
+Benchmarking count_unicode_word/tachyscan: Analyzing
+count_unicode_word/tachyscan
+                        time:   [2.4500 ms 2.4504 ms 2.4507 ms]
+                        thrpt:  [408.04 MiB/s 408.10 MiB/s 408.17 MiB/s]
+Benchmarking count_unicode_word/regex
+Benchmarking count_unicode_word/regex: Warming up for 3.0000 s
+Benchmarking count_unicode_word/regex: Collecting 20 samples in estimated 5.6501 s (840 iterations)
+Benchmarking count_unicode_word/regex: Analyzing
+count_unicode_word/regex
+                        time:   [6.7062 ms 6.7117 ms 6.7165 ms]
+                        thrpt:  [148.89 MiB/s 148.99 MiB/s 149.12 MiB/s]
+Found 3 outliers among 20 measurements (15.00%)
+  2 (10.00%) high mild
+  1 (5.00%) high severe
+
+Benchmarking count_ascii_word/tachyscan
+Benchmarking count_ascii_word/tachyscan: Warming up for 3.0000 s
+Benchmarking count_ascii_word/tachyscan: Collecting 20 samples in estimated 5.0794 s (1890 iterations)
+Benchmarking count_ascii_word/tachyscan: Analyzing
+count_ascii_word/tachyscan
+                        time:   [2.6849 ms 2.6852 ms 2.6856 ms]
+                        thrpt:  [372.36 MiB/s 372.41 MiB/s 372.46 MiB/s]
+Found 2 outliers among 20 measurements (10.00%)
+  1 (5.00%) low severe
+  1 (5.00%) high severe
+Benchmarking count_ascii_word/regex
+Benchmarking count_ascii_word/regex: Warming up for 3.0000 s
+Benchmarking count_ascii_word/regex: Collecting 20 samples in estimated 5.8152 s (840 iterations)
+Benchmarking count_ascii_word/regex: Analyzing
+count_ascii_word/regex  time:   [6.9251 ms 6.9277 ms 6.9295 ms]
+                        thrpt:  [144.31 MiB/s 144.35 MiB/s 144.40 MiB/s]
+
+Benchmarking count_ing_words/tachyscan
+Benchmarking count_ing_words/tachyscan: Warming up for 3.0000 s
+Benchmarking count_ing_words/tachyscan: Collecting 20 samples in estimated 5.0641 s (10k iterations)
+Benchmarking count_ing_words/tachyscan: Analyzing
+count_ing_words/tachyscan
+                        time:   [499.85 µs 500.15 µs 500.52 µs]
+                        thrpt:  [1.9511 GiB/s 1.9525 GiB/s 1.9537 GiB/s]
+Found 1 outliers among 20 measurements (5.00%)
+  1 (5.00%) high severe
+Benchmarking count_ing_words/regex
+Benchmarking count_ing_words/regex: Warming up for 3.0000 s
+Benchmarking count_ing_words/regex: Collecting 20 samples in estimated 5.1368 s (2310 iterations)
+Benchmarking count_ing_words/regex: Analyzing
+count_ing_words/regex   time:   [2.2203 ms 2.2205 ms 2.2208 ms]
+                        thrpt:  [450.28 MiB/s 450.35 MiB/s 450.40 MiB/s]
+Benchmarking count_ing_words/hyperscan
+Benchmarking count_ing_words/hyperscan: Warming up for 3.0000 s
+Benchmarking count_ing_words/hyperscan: Collecting 20 samples in estimated 5.1748 s (3780 iterations)
+Benchmarking count_ing_words/hyperscan: Analyzing
+count_ing_words/hyperscan
+                        time:   [1.3681 ms 1.3685 ms 1.3690 ms]
+                        thrpt:  [730.45 MiB/s 730.71 MiB/s 730.96 MiB/s]
+Found 1 outliers among 20 measurements (5.00%)
+  1 (5.00%) low mild
+
+Benchmarking count_decimals/tachyscan
+Benchmarking count_decimals/tachyscan: Warming up for 3.0000 s
+Benchmarking count_decimals/tachyscan: Collecting 20 samples in estimated 5.0013 s (48k iterations)
+Benchmarking count_decimals/tachyscan: Analyzing
+count_decimals/tachyscan
+                        time:   [103.28 µs 103.30 µs 103.31 µs]
+                        thrpt:  [9.4523 GiB/s 9.4541 GiB/s 9.4558 GiB/s]
+Benchmarking count_decimals/regex
+Benchmarking count_decimals/regex: Warming up for 3.0000 s
+Benchmarking count_decimals/regex: Collecting 20 samples in estimated 5.0566 s (12k iterations)
+Benchmarking count_decimals/regex: Analyzing
+count_decimals/regex    time:   [399.53 µs 400.17 µs 401.07 µs]
+                        thrpt:  [2.4349 GiB/s 2.4403 GiB/s 2.4443 GiB/s]
+Found 5 outliers among 20 measurements (25.00%)
+  3 (15.00%) low mild
+  1 (5.00%) high mild
+  1 (5.00%) high severe
+Benchmarking count_decimals/hyperscan
+Benchmarking count_decimals/hyperscan: Warming up for 3.0000 s
+Benchmarking count_decimals/hyperscan: Collecting 20 samples in estimated 5.0102 s (40k iterations)
+Benchmarking count_decimals/hyperscan: Analyzing
+count_decimals/hyperscan
+                        time:   [125.43 µs 125.46 µs 125.48 µs]
+                        thrpt:  [7.7824 GiB/s 7.7841 GiB/s 7.7860 GiB/s]
+
+Benchmarking count_names_dates/tachyscan
+Benchmarking count_names_dates/tachyscan: Warming up for 3.0000 s
+Benchmarking count_names_dates/tachyscan: Collecting 20 samples in estimated 5.0567 s (17k iterations)
+Benchmarking count_names_dates/tachyscan: Analyzing
+count_names_dates/tachyscan
+                        time:   [294.87 µs 295.03 µs 295.19 µs]
+                        thrpt:  [3.3083 GiB/s 3.3101 GiB/s 3.3119 GiB/s]
+Benchmarking count_names_dates/tachyscan-whole
+Benchmarking count_names_dates/tachyscan-whole: Warming up for 3.0000 s
+Benchmarking count_names_dates/tachyscan-whole: Collecting 20 samples in estimated 5.0525 s (9030 iterations)
+Benchmarking count_names_dates/tachyscan-whole: Analyzing
+count_names_dates/tachyscan-whole
+                        time:   [555.98 µs 556.61 µs 557.30 µs]
+                        thrpt:  [1.7523 GiB/s 1.7545 GiB/s 1.7565 GiB/s]
+Benchmarking count_names_dates/regex
+Benchmarking count_names_dates/regex: Warming up for 3.0000 s
+Benchmarking count_names_dates/regex: Collecting 20 samples in estimated 5.1321 s (7980 iterations)
+Benchmarking count_names_dates/regex: Analyzing
+count_names_dates/regex time:   [624.74 µs 624.85 µs 625.03 µs]
+                        thrpt:  [1.5624 GiB/s 1.5629 GiB/s 1.5632 GiB/s]
+Found 2 outliers among 20 measurements (10.00%)
+  1 (5.00%) high mild
+  1 (5.00%) high severe
+Benchmarking count_names_dates/hyperscan
+Benchmarking count_names_dates/hyperscan: Warming up for 3.0000 s
+Benchmarking count_names_dates/hyperscan: Collecting 20 samples in estimated 5.1036 s (8400 iterations)
+Benchmarking count_names_dates/hyperscan: Analyzing
+count_names_dates/hyperscan
+                        time:   [596.11 µs 596.32 µs 596.59 µs]
+                        thrpt:  [1.6369 GiB/s 1.6376 GiB/s 1.6382 GiB/s]
+Found 1 outliers among 20 measurements (5.00%)
+  1 (5.00%) high mild
+
+Benchmarking count_ing_dense/tachyscan
+Benchmarking count_ing_dense/tachyscan: Warming up for 3.0000 s
+Benchmarking count_ing_dense/tachyscan: Collecting 20 samples in estimated 5.1731 s (2100 iterations)
+Benchmarking count_ing_dense/tachyscan: Analyzing
+count_ing_dense/tachyscan
+                        time:   [2.4627 ms 2.4632 ms 2.4635 ms]
+                        thrpt:  [405.92 MiB/s 405.98 MiB/s 406.06 MiB/s]
+Found 1 outliers among 20 measurements (5.00%)
+  1 (5.00%) low mild
+Benchmarking count_ing_dense/regex
+Benchmarking count_ing_dense/regex: Warming up for 3.0000 s
+Benchmarking count_ing_dense/regex: Collecting 20 samples in estimated 5.3373 s (1470 iterations)
+Benchmarking count_ing_dense/regex: Analyzing
+count_ing_dense/regex   time:   [3.6239 ms 3.6248 ms 3.6260 ms]
+                        thrpt:  [275.79 MiB/s 275.88 MiB/s 275.95 MiB/s]
+Found 2 outliers among 20 measurements (10.00%)
+  1 (5.00%) low mild
+  1 (5.00%) high mild
+Benchmarking count_ing_dense/hyperscan
+Benchmarking count_ing_dense/hyperscan: Warming up for 3.0000 s
+Benchmarking count_ing_dense/hyperscan: Collecting 20 samples in estimated 6.0974 s (630 iterations)
+Benchmarking count_ing_dense/hyperscan: Analyzing
+count_ing_dense/hyperscan
+                        time:   [9.6831 ms 9.6885 ms 9.6925 ms]
+                        thrpt:  [103.17 MiB/s 103.22 MiB/s 103.27 MiB/s]
+
+Benchmarking count_json_strings/tachyscan
+Benchmarking count_json_strings/tachyscan: Warming up for 3.0000 s
+Benchmarking count_json_strings/tachyscan: Collecting 20 samples in estimated 5.1205 s (4410 iterations)
+Benchmarking count_json_strings/tachyscan: Analyzing
+count_json_strings/tachyscan
+                        time:   [1.1596 ms 1.1600 ms 1.1603 ms]
+                        thrpt:  [861.89 MiB/s 862.13 MiB/s 862.41 MiB/s]
+Benchmarking count_json_strings/regex
+Benchmarking count_json_strings/regex: Warming up for 3.0000 s
+Benchmarking count_json_strings/regex: Collecting 20 samples in estimated 5.1382 s (1680 iterations)
+Benchmarking count_json_strings/regex: Analyzing
+count_json_strings/regex
+                        time:   [3.0380 ms 3.0384 ms 3.0389 ms]
+                        thrpt:  [329.10 MiB/s 329.15 MiB/s 329.19 MiB/s]
+Found 1 outliers among 20 measurements (5.00%)
+  1 (5.00%) high severe
+

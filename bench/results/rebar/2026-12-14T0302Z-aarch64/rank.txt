@@ -1,0 +1,4 @@
+Engine  Version     Geometric mean of speed ratios  Benchmark count
+------  -------     ------------------------------  ---------------
+re2     2025-11-05  1.61                            41
+icu     72.1.0      3.26                            45

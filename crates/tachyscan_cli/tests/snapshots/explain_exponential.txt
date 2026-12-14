@@ -1,0 +1,13 @@
+pattern: "\\A[ab]*a[ab]{20}\\z"
+kind: Text
+groups: 1 (names: [None])
+always set: [true]
+utf8 empty-match rule: false
+main: nfa 28 states
+main: backends: bool=bitset span=bitset captures=the span
+decisions:
+  - nfa: 28 states (28 reachable from the anchored start), 1236 bytes, 2 capture slots
+  - main: forward DFA over its budget (dfa_size_limit = 2097152 bytes): DFA exceeded size limit of 2097152 during determinization; the compact NFA program is used
+  - main: structural code not applicable: a repetition has no fixed count
+  - main: bit-set automaton applies: 22 positions over bytes, 4 contexts, 1 positions whose closure depends on the context
+  - main: no prefilter: no short set of prefix literals, or anchored

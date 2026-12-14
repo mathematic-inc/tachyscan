@@ -1,0 +1,30 @@
+[package]
+name = "tachyscan_fuzz"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[[bin]]
+doc = false
+name = "haystack"
+path = "fuzz_targets/haystack.rs"
+test = false
+
+[[bin]]
+doc = false
+name = "compile"
+path = "fuzz_targets/compile.rs"
+test = false
+
+[dependencies]
+libfuzzer-sys = "=0.4.13"
+proc-macro2 = "1.0.107"
+regex = { version = "=1.13.2", features = ["perf", "std", "unicode"] }
+tachyscan = { path = "../crates/tachyscan" }
+tachyscan_compiler = { path = "../crates/tachyscan_compiler" }
+
+# Not part of the main workspace: cargo-fuzz needs nightly and sanitizers.
+[workspace]

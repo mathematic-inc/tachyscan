@@ -1,0 +1,5 @@
+error: options go on the enum, and apply to every pattern
+ --> tests/ui/set_variant_options.rs:3:18
+  |
+3 |     #[regex("a", case_insensitive = true)]
+  |                  ^^^^^^^^^^^^^^^^

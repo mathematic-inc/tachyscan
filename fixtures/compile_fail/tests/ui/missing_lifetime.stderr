@@ -1,0 +1,5 @@
+error: the fields borrow the haystack: add its lifetime, as in `struct Date<'h>`
+ --> tests/ui/missing_lifetime.rs:3:8
+  |
+3 | struct Word(&'static str);
+  |        ^^^^

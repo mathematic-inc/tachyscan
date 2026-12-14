@@ -1,0 +1,20 @@
+[package]
+name = "tachyscan_compiler"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Host-side compiler for tachyscan: parsing, analysis, backend selection and Rust emission."
+repository.workspace = true
+license.workspace = true
+
+[dependencies]
+proc-macro2.workspace = true
+quote.workspace = true
+regex-automata = { workspace = true, features = ["dfa-build", "dfa-search", "nfa-thompson", "perf-inline", "std", "syntax", "unicode"] }
+regex-syntax = { workspace = true, features = ["std", "unicode"] }
+
+[dev-dependencies]
+regex = { workspace = true, features = ["perf", "std", "unicode"] }
+
+[lints]
+workspace = true

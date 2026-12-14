@@ -1,0 +1,12 @@
+pattern: "\\A[A-Z]{2}[0-9]{4}\\z"
+kind: Text
+groups: 1 (names: [None])
+always set: [true]
+utf8 empty-match rule: false
+main: nfa 11 states
+main: backends: bool=structured span=structured captures=structured
+decisions:
+  - nfa: 11 states (11 reachable from the anchored start), 828 bytes, 2 capture slots
+  - main: DFA 9 states, 3 classes, 21 arms, 806 table bytes -> executable code (<= 128 states and <= 2048 arms)
+  - main: structural code applies: fixed length 6 bytes, start-anchored, end-anchored, 6 byte-range checks
+  - main: no prefilter: no short set of prefix literals, or anchored

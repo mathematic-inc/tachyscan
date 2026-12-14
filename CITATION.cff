@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: If you use tachyscan, please cite it as below.
+type: software
+title: "tachyscan: Regular Expressions Compiled to Rust at Build Time"
+abstract: >-
+  tachyscan compiles Rust regular expressions to Rust code when a crate
+  builds. The pattern language and the matches are those of regex 1.13.2.
+  Nothing is compiled at run time, and the library has no regex engine.
+authors:
+  - name: Mathematic, Inc.
+license:
+  - MIT
+  - Apache-2.0
+repository-code: https://github.com/mathematic-inc/tachyscan
+keywords:
+  - regex
+  - regular expressions
+  - ahead-of-time compilation
+  - finite automata
+  - proc-macro
+  - rust

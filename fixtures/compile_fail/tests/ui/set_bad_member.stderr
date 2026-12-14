@@ -1,0 +1,8 @@
+error: pattern bytes 3..4 (line 1, column 4): regex parse error:
+           bad(
+              ^
+       error: unclosed group
+ --> tests/ui/set_bad_member.rs:5:13
+  |
+5 |     #[regex("bad(")]
+  |             ^^^^^^

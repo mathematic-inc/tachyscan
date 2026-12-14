@@ -1,0 +1,26 @@
+[package]
+name = "tachyscan_fixture_diff_s0"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Shard 0 of the differential fixture's generated matchers."
+license.workspace = true
+build = "../build.rs"
+publish = false
+
+[lib]
+doctest = false
+path = "../lib.rs"
+test = false
+
+[dependencies]
+tachyscan = { path = "../../../../crates/tachyscan" }
+tachyscan_fixture_diff = { path = "../.." }
+
+[build-dependencies]
+regex-test = "=0.1.1"
+tachyscan_compiler = { path = "../../../../crates/tachyscan_compiler" }
+toml = "1.2.3"
+
+[lints]
+workspace = true

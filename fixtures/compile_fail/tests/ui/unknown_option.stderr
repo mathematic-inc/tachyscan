@@ -1,0 +1,5 @@
+error: unknown option `colour`
+ --> tests/ui/unknown_option.rs:2:14
+  |
+2 | #[regex("a", colour = true)]
+  |              ^^^^^^

@@ -1,0 +1,49 @@
+[settings]
+all_compile = false
+
+[tool_alias]
+toolconfig = "github:mathematic-inc/toolconfig"
+
+[tools]
+ghalint = "1.6.0"
+gitleaks = "8.30.1"
+harper-cli = "3.4.0"
+hk = "2.16.0"
+jactionlint = "2.7.1"
+jq = "1.8.2"
+lychee = "0.24.2"
+pinact = "5.0.2"
+python = "3.15.3"
+ruff = "0.17.7"
+rumdl = "0.4.2"
+shellcheck = "0.12.0"
+shfmt = "3.15.0"
+tombi = "1.12.0"
+toolconfig = "2026.12.0"
+ty = "1.4.0"
+typos = "1.53.0"
+uv = "0.13.15"
+zizmor = "1.33.1"
+"aqua:EmbarkStudios/cargo-deny" = "0.22.3"
+"aqua:anordal/shellharden" = "4.3.2"
+"aqua:apple/pkl" = "0.33.1"
+"aqua:owenlamont/ryl" = "0.30.1"
+# Runs the wasm32-wasip1 tests.
+"github:bytecodealliance/wasmtime" = "49.0.4"
+"github:mongodb/kingfisher" = "2.22.0"
+
+[tasks.check]
+description = "Every correctness check"
+run = ["hk check --all --slow", "scripts/check.sh"]
+
+[tasks.fix]
+description = "Fix the findings that hk can fix"
+run = "hk fix --all"
+
+[tasks.generate]
+description = "Write the tool settings that ToolConfig generates"
+run = "toolconfig generate --strict"
+
+[tasks.bench]
+description = "Benchmarks; results go to bench/results/<UTC time>"
+run = "scripts/bench.sh"

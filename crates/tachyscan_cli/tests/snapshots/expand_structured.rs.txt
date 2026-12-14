@@ -1,0 +1,48 @@
+#[inline(always)]
+fn __st_at(hay: &[u8], i: usize) -> bool {
+    matches!(hay[i], b'A'..=b'Z')
+        && matches!(hay[i + 1], b'A'..=b'Z')
+        && matches!(hay[i + 2], b'0'..=b'9')
+        && matches!(hay[i + 3], b'0'..=b'9')
+        && matches!(hay[i + 4], b'0'..=b'9')
+        && matches!(hay[i + 5], b'0'..=b'9')
+}
+#[inline]
+fn __st_find(hay: &[u8], start: usize) -> ::core::option::Option<usize> {
+    if start == 0 && hay.len() == 6 && __st_at(hay, 0) {
+        ::core::option::Option::Some(0)
+    } else {
+        ::core::option::Option::None
+    }
+}
+#[inline]
+fn __find_at(
+    hay: &[u8],
+    start: usize,
+    state: &mut ::tachyscan::__private::imp::SearchState,
+) -> ::core::option::Option<(usize, usize)> {
+    __st_find(hay, start).map(|i| (i, i + 6))
+}
+#[inline]
+fn __is_match_at(hay: &[u8], start: usize) -> bool {
+    __shortest_match_at(hay, start).is_some()
+}
+#[inline]
+fn __shortest_match_at(hay: &[u8], start: usize) -> ::core::option::Option<usize> {
+    __st_find(hay, start).map(|i| i + 6)
+}
+fn __captures_at(
+    hay: &[u8],
+    start: usize,
+    slots: &mut [usize],
+    state: &mut ::tachyscan::__private::imp::SearchState,
+) -> bool {
+    match __st_find(hay, start) {
+        ::core::option::Option::Some(s) => {
+            slots[0] = s;
+            slots[1] = s + 6;
+            true
+        }
+        ::core::option::Option::None => false,
+    }
+}

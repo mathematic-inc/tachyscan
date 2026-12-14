@@ -1,0 +1,13 @@
+pattern: "Sherlock Holmes"
+kind: Text
+groups: 1 (names: [None])
+always set: [true]
+utf8 empty-match rule: false
+main: nfa 18 states
+main: backends: bool=structured span=structured captures=structured
+decisions:
+  - nfa: 20 states (18 reachable from the anchored start), 1044 bytes, 2 capture slots
+  - main: DFA 33 states, 13 classes, 121 arms, 1232 table bytes -> executable code (<= 128 states and <= 2048 arms)
+  - main reverse: DFA 18 states, 13 classes, 48 arms, 1022 table bytes -> executable code (<= 128 states and <= 2048 arms)
+  - main: structural code applies: fixed length 15 bytes, 15 byte-range checks
+  - main: prefilter: memchr for byte 'k' of the literal "Sherlock Holmes", then a comparison

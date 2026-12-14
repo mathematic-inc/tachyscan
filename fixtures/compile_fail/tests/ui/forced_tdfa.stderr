@@ -1,0 +1,5 @@
+error: backend = "tdfa" was forced, but the pattern has no tagged DFA
+ --> tests/ui/forced_tdfa.rs:4:9
+  |
+4 | #[regex(r"\b(\w+)", backend = "tdfa")]
+  |         ^^^^^^^^^^
