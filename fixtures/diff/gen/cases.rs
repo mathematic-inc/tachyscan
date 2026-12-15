@@ -340,7 +340,7 @@ fn hand_written(corpus: &Path) -> Vec<TestCase> {
         let haystacks = c
             .get("haystacks")
             .and_then(toml::Value::as_array)
-            .map(|a| {
+            .map_or_default(|a| {
                 a.iter()
                     .map(|h| {
                         let h = h.as_str().unwrap();
@@ -351,8 +351,7 @@ fn hand_written(corpus: &Path) -> Vec<TestCase> {
                         }
                     })
                     .collect()
-            })
-            .unwrap_or_default();
+            });
         cases.push(TestCase {
             origin: format!("hand:{i}"),
             pattern: c["pattern"].as_str().unwrap().replace("\\n", "\n"),
