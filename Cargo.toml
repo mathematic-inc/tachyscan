@@ -24,7 +24,7 @@ members = [
 exclude = ["fuzz"]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.100"
 repository = "https://github.com/mathematic-inc/tachyscan"
@@ -40,8 +40,8 @@ regex = { version = "=1.13.2", default-features = false }
 regex-automata = { version = "=0.4.19", default-features = false }
 regex-syntax = { version = "=0.8.12", default-features = false }
 syn = { version = "3.0.10", default-features = false }
-tachyscan_compiler = { path = "crates/tachyscan_compiler", version = "=0.1.0" }
-tachyscan_macros = { path = "crates/tachyscan_macros", version = "=0.1.0" }
+tachyscan_compiler = { path = "crates/tachyscan_compiler", version = "=0.2.0" }
+tachyscan_macros = { path = "crates/tachyscan_macros", version = "=0.2.0" }
 
 [workspace.lints.clippy]
 all = { level = "deny", priority = -1 }
