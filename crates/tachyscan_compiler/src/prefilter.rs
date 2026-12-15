@@ -59,7 +59,7 @@ impl Folded {
         }
     }
 
-    pub(crate) fn len(&self) -> usize {
+    pub(crate) const fn len(&self) -> usize {
         self.bytes.len()
     }
 
@@ -69,7 +69,7 @@ impl Folded {
     }
 
     /// The bytes that fit offset `i`.
-    pub(crate) fn fitting(&self, i: usize) -> impl Iterator<Item = u8> {
+    pub(crate) fn fitting(&self, i: usize) -> impl Iterator<Item = u8> + use<> {
         let (v, m) = (self.bytes[i], self.mask[i]);
         (0..=u8::MAX).filter(move |&h| h | m == v)
     }
@@ -558,7 +558,7 @@ fn rarest_pair(
 
 #[cfg(test)]
 mod tests {
-    use super::{merge, Folded, Prefilter};
+    use super::{Folded, Prefilter, merge};
 
     fn build(pattern: &str) -> Prefilter {
         let hir = regex_syntax::ParserBuilder::new()

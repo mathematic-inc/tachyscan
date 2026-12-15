@@ -1,6 +1,6 @@
 //! Structural code.
 
-use super::{byte_pat, format_ident, quote, Block, Ident, Literal, Structured, TokenStream};
+use super::{Block, Ident, Literal, Structured, TokenStream, byte_pat, format_ident, quote};
 
 pub(super) struct StNames {
     pub(super) len: Literal,

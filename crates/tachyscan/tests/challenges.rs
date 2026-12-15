@@ -5,7 +5,7 @@
 mod common;
 
 use common::{byte_ranges, ranges};
-use tachyscan::{bytes, Regex};
+use tachyscan::{Regex, bytes};
 
 /// 2^21 DFA states: over the DFA budget, so the bit-set automaton runs.
 #[derive(Regex)]
@@ -286,11 +286,7 @@ fn exponential_dfa_family_uses_bounded_fallback() {
                 x ^= x << 13;
                 x ^= x >> 7;
                 x ^= x << 17;
-                if x & 1 == 0 {
-                    'a'
-                } else {
-                    'b'
-                }
+                if x & 1 == 0 { 'a' } else { 'b' }
             })
             .collect();
         assert_eq!(Exp::is_match(&s), re.is_match(&s), "{s:?}");
@@ -814,7 +810,7 @@ fn text_jumps_step_over_code_points_from_each_start() {
         let len = next() % 120;
         while h.len() < len as usize {
             let r = next() as usize;
-            h.push_str(if r % 4 == 0 {
+            h.push_str(if r.is_multiple_of(4) {
                 "a"
             } else {
                 parts[r / 4 % parts.len()]
@@ -1133,9 +1129,11 @@ fn inner_literal_search_changes_to_the_plain_dfas_and_back() {
         h.push_str(&"nothing.".repeat(100));
     }
     let upstream = regex::Regex::new(InnerRun::PATTERN).unwrap();
-    assert!(InnerRun::find_iter(&h)
-        .map(|m| m.range())
-        .eq(upstream.find_iter(&h).map(|m| m.range())));
+    assert!(
+        InnerRun::find_iter(&h)
+            .map(|m| m.range())
+            .eq(upstream.find_iter(&h).map(|m| m.range()))
+    );
     let h = format!("{}running", "single ".repeat(1000));
     assert_eq!(
         InnerRun::find(&h).map(|m| m.range()),

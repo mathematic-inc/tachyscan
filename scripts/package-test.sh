@@ -27,7 +27,7 @@ cat >"$work/consumer/Cargo.toml" <<TOML
 [package]
 name = "consumer"
 version = "0.0.0"
-edition = "2021"
+edition = "2024"
 publish = false
 
 [dependencies]

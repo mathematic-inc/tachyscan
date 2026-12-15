@@ -14,9 +14,9 @@
 use std::collections::BTreeSet;
 
 use proc_macro2::{Ident, Literal, TokenStream};
-use quote::{format_ident, quote, ToTokens};
+use quote::{ToTokens, format_ident, quote};
 
-use crate::dfa::{runs, Dfa};
+use crate::dfa::{Dfa, runs};
 use crate::plan::{Compiled, Encoding, FwdForm, InnerSearch, MatchStart};
 use crate::prefilter::Prefilter;
 use crate::structured::Structured;
@@ -33,14 +33,14 @@ mod stride;
 mod structured;
 mod tdfa;
 
-pub(crate) use self::dfa::{accel, table_jumps, Accel};
+pub(crate) use self::dfa::{Accel, accel, table_jumps};
 use self::{
     bitset::BitSetNames,
-    cp::{cp_start_match, cp_tables, limit_guards, limit_tokens, stop_tokens, CpNames},
+    cp::{CpNames, cp_start_match, cp_tables, limit_guards, limit_tokens, stop_tokens},
     dfa::{
-        accel_jump, byte_pat, dfa_tables, eoi_arms, int_ty, left_tokens, lit_state,
-        loop_memo_applies, reads_lb, start_match_with, sym_pat, table_jump_tokens, FwdSearch,
-        FwdSteps, JumpStep, Quit, Tab, Writes,
+        FwdSearch, FwdSteps, JumpStep, Quit, Tab, Writes, accel_jump, byte_pat, dfa_tables,
+        eoi_arms, int_ty, left_tokens, lit_state, loop_memo_applies, reads_lb, start_match_with,
+        sym_pat, table_jump_tokens,
     },
     structured::StNames,
     tdfa::tdfa_tokens,

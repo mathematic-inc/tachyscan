@@ -2,7 +2,7 @@
 //! that supports it. All results feed a checksum that `check` compares
 //! across engines before timing, so no engine is faster by doing less work.
 
-use criterion::{criterion_group, criterion_main, BenchmarkId, Criterion, Throughput};
+use criterion::{BenchmarkId, Criterion, Throughput, criterion_group, criterion_main};
 use matchers::{
     Alternation, AlternationBitset, Asset, AssetBitset, AssetTable, Config, ConfigBitset, Date,
     DateBitset, DateFull, Decimal, Email, EmailBitset, IngWord, Ipv4, JsonString, Line, LineAscii,
@@ -14,7 +14,7 @@ use std::hint::black_box;
 use tachyscan::{Regex, RegexSet};
 #[cfg(feature = "hyperscan")]
 use tachyscan_bench::hyperscan;
-use tachyscan_bench::{aot, hand, input, LINE_PATTERNS, LINE_PATTERNS_ASCII};
+use tachyscan_bench::{LINE_PATTERNS, LINE_PATTERNS_ASCII, aot, hand, input};
 
 mod matchers {
     use tachyscan::{Match, Regex, RegexSet};

@@ -5,7 +5,7 @@
 extern crate alloc;
 
 use alloc::{borrow::Cow, format, vec::Vec};
-use tachyscan::{bytes, Regex, RegexSet};
+use tachyscan::{Regex, RegexSet, bytes};
 
 /// A `key=value` pair.
 #[derive(Debug, Regex)]

@@ -17,9 +17,9 @@
 
 use std::hint::black_box;
 
-use tachyscan::__private::packed::{find, Masks};
+use tachyscan::__private::packed::{Masks, find};
 
-use crate::{crossover, fastest, Rng, FILL, LEN};
+use crate::{FILL, LEN, Rng, crossover, fastest};
 
 /// The bytes of each literal.
 const WIDTH: usize = 8;
@@ -96,7 +96,9 @@ fn gain(n: usize, hay: &[u8], literals: &[Literal]) -> (f64, f64) {
 }
 
 pub(crate) fn run() {
-    println!("| literals | offsets | time with q = 1e-4, 1e-3, 1e-2 | with one more offset | candidate rate where they tie (3 runs) |");
+    println!(
+        "| literals | offsets | time with q = 1e-4, 1e-3, 1e-2 | with one more offset | candidate rate where they tie (3 runs) |"
+    );
     println!("|---|---|---|---|---|");
     for m in [2, 8, 16, 32, 64] {
         let literals = random_literals(m);

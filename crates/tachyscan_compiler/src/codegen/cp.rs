@@ -1,9 +1,9 @@
 //! DFAs over code points.
 
 use super::{
-    accel, accel_jump, eoi_arms, format_ident, int_ty, left_tokens, lit_state, quote, reads_lb,
-    runs, sym_pat, table_jump_tokens, BTreeSet, Block, Dfa, Encoding, FwdSearch, FwdSteps, Ident,
-    JumpStep, Literal, Quit, Tab, ToTokens, TokenStream,
+    BTreeSet, Block, Dfa, Encoding, FwdSearch, FwdSteps, Ident, JumpStep, Literal, Quit, Tab,
+    ToTokens, TokenStream, accel, accel_jump, eoi_arms, format_ident, int_ty, left_tokens,
+    lit_state, quote, reads_lb, runs, sym_pat, table_jump_tokens,
 };
 
 /// The quit state of a DFA over code points (`cp::build`), as `enc` names

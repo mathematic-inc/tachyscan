@@ -29,5 +29,9 @@ sections {
         ["extend-identifiers"] { ["HS_FLAG_SOM_LEFTMOST"] = "HS_FLAG_SOM_LEFTMOST" }
       }
     }
+    rumdl {
+      // A Sampo changeset is front matter and one change line, with no title.
+      ["per-file-ignores"] { [".sampo/changesets/*.md"] = List("MD041") }
+    }
   }
 }

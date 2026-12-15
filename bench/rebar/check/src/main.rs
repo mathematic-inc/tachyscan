@@ -7,7 +7,7 @@
 
 use std::{collections::BTreeMap, fmt::Write as _, fs};
 
-use tachyscan_compiler::{compile, groups, Kind, Options};
+use tachyscan_compiler::{Kind, Options, compile, groups};
 
 /// The pattern text and its two flags.
 type Key = (String, bool, bool);

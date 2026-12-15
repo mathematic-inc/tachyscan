@@ -1,13 +1,13 @@
 use core::arch::x86_64::{
-    __m128i, __m256i, _mm256_and_si256, _mm256_broadcastsi128_si256, _mm256_cmpeq_epi8,
-    _mm256_loadu_si256, _mm256_movemask_epi8, _mm256_or_si256, _mm256_set1_epi8,
-    _mm256_setzero_si256, _mm256_shuffle_epi8, _mm256_srli_epi16, _mm256_storeu_si256,
-    _mm256_xor_si256, _mm_and_si128, _mm_cmpeq_epi8, _mm_cvtsi128_si32, _mm_loadu_si128,
+    __m128i, __m256i, _mm_and_si128, _mm_cmpeq_epi8, _mm_cvtsi128_si32, _mm_loadu_si128,
     _mm_movemask_epi8, _mm_or_si128, _mm_set1_epi8, _mm_setzero_si128, _mm_shuffle_epi8,
-    _mm_srli_epi16, _mm_storeu_si128, _mm_xor_si128,
+    _mm_srli_epi16, _mm_storeu_si128, _mm_xor_si128, _mm256_and_si256, _mm256_broadcastsi128_si256,
+    _mm256_cmpeq_epi8, _mm256_loadu_si256, _mm256_movemask_epi8, _mm256_or_si256, _mm256_set1_epi8,
+    _mm256_setzero_si256, _mm256_shuffle_epi8, _mm256_srli_epi16, _mm256_storeu_si256,
+    _mm256_xor_si256,
 };
 
-use super::{packed_blocks, pair_blocks, BITS};
+use super::{BITS, packed_blocks, pair_blocks};
 use crate::byteset::ByteSet;
 use crate::packed::Masks;
 use crate::pair::Pair;
@@ -26,15 +26,9 @@ fn load(s: &[u8; 16]) -> __m128i {
     unsafe { _mm_loadu_si128(s.as_ptr().cast()) }
 }
 
-/// # Safety
-///
-/// The CPU must have SSSE3.
 #[inline]
 #[target_feature(enable = "ssse3")]
-pub(super) unsafe fn packed_block<const M: usize>(
-    blocks: &[&[u8; 16]; M],
-    m: &Masks<M>,
-) -> [u8; 16] {
+pub(super) fn packed_block<const M: usize>(blocks: &[&[u8; 16]; M], m: &Masks<M>) -> [u8; 16] {
     let nib = _mm_set1_epi8(0xF);
     let mut r = _mm_set1_epi8(-1);
     for i in 0..M {
@@ -45,19 +39,17 @@ pub(super) unsafe fn packed_block<const M: usize>(
     }
     let mut out = [0u8; 16];
     if _mm_movemask_epi8(_mm_cmpeq_epi8(r, _mm_setzero_si128())) != 0xFFFF {
-        _mm_storeu_si128(out.as_mut_ptr().cast(), r);
+        // SAFETY: `out` holds 16 bytes, and the store has no alignment
+        // requirement.
+        unsafe { _mm_storeu_si128(out.as_mut_ptr().cast(), r) };
     }
     out
 }
 
 /// `packed_scan` in blocks of 16 offsets. The loop is in the function with
 /// the CPU feature, so the block kernel inlines into it.
-///
-/// # Safety
-///
-/// The CPU must have SSSE3.
 #[target_feature(enable = "ssse3")]
-pub(super) unsafe fn packed_scan<const M: usize>(
+pub(super) fn packed_scan<const M: usize>(
     hay: &[u8],
     mut q: usize,
     m: &Masks<M>,
@@ -109,12 +101,8 @@ pub(super) fn pair_scan(
 }
 
 /// `pair_scan` for 32 offsets at once.
-///
-/// # Safety
-///
-/// The CPU must have AVX2.
 #[target_feature(enable = "avx2")]
-pub(super) unsafe fn pair_scan32(
+pub(super) fn pair_scan32(
     hay: &[u8],
     mut q: usize,
     pair: &Pair,
@@ -135,12 +123,9 @@ pub(super) unsafe fn pair_scan32(
     Err(q)
 }
 
-/// # Safety
-///
-/// The CPU must have SSSE3.
 #[inline]
 #[target_feature(enable = "ssse3")]
-unsafe fn set_first(block: &[u8; 16], set: &ByteSet) -> Option<usize> {
+fn set_first(block: &[u8; 16], set: &ByteSet) -> Option<usize> {
     let c = load(block);
     // `pshufb` gives 0 where the index has its top bit set: the low table
     // answers for bytes below 0x80, and the high table, with the top bit
@@ -156,23 +141,16 @@ unsafe fn set_first(block: &[u8; 16], set: &ByteSet) -> Option<usize> {
     (mask != 0).then(|| mask.trailing_zeros() as usize)
 }
 
-/// # Safety
-///
-/// The CPU must have AVX.
 #[inline]
 #[target_feature(enable = "avx")]
-unsafe fn load32(s: &[u8; 32]) -> __m256i {
+fn load32(s: &[u8; 32]) -> __m256i {
     // SAFETY: as in `load`, for 32 bytes.
     unsafe { _mm256_loadu_si256(s.as_ptr().cast()) }
 }
 
 /// `set_scan` in blocks of 16 bytes, as `packed_scan`.
-///
-/// # Safety
-///
-/// The CPU must have SSSE3.
 #[target_feature(enable = "ssse3")]
-pub(super) unsafe fn set_scan(hay: &[u8], mut q: usize, set: &ByteSet) -> Result<usize, usize> {
+pub(super) fn set_scan(hay: &[u8], mut q: usize, set: &ByteSet) -> Result<usize, usize> {
     while let Some(block) = hay.get(q..).and_then(<[u8]>::first_chunk::<16>) {
         if let Some(i) = set_first(block, set) {
             return Ok(q + i);
@@ -184,13 +162,9 @@ pub(super) unsafe fn set_scan(hay: &[u8], mut q: usize, set: &ByteSet) -> Result
 
 /// `packed_block` for 32 offsets: `vpshufb` looks up each 128-bit half in
 /// the same 16-byte table.
-///
-/// # Safety
-///
-/// The CPU must have AVX2.
 #[inline]
 #[target_feature(enable = "avx2")]
-unsafe fn packed_block32<const M: usize>(blocks: &[&[u8; 32]; M], m: &Masks<M>) -> [u8; 32] {
+fn packed_block32<const M: usize>(blocks: &[&[u8; 32]; M], m: &Masks<M>) -> [u8; 32] {
     let nib = _mm256_set1_epi8(0xF);
     let mut r = _mm256_set1_epi8(-1);
     for i in 0..M {
@@ -203,18 +177,15 @@ unsafe fn packed_block32<const M: usize>(blocks: &[&[u8; 32]; M], m: &Masks<M>) 
     }
     let mut out = [0u8; 32];
     if _mm256_movemask_epi8(_mm256_cmpeq_epi8(r, _mm256_setzero_si256())) != -1 {
-        _mm256_storeu_si256(out.as_mut_ptr().cast(), r);
+        // SAFETY: as in `packed_block`, for 32 bytes.
+        unsafe { _mm256_storeu_si256(out.as_mut_ptr().cast(), r) };
     }
     out
 }
 
 /// `packed_scan` in blocks of 32 offsets.
-///
-/// # Safety
-///
-/// The CPU must have AVX2.
 #[target_feature(enable = "avx2")]
-pub(super) unsafe fn packed_scan32<const M: usize>(
+pub(super) fn packed_scan32<const M: usize>(
     hay: &[u8],
     mut q: usize,
     m: &Masks<M>,
@@ -230,13 +201,9 @@ pub(super) unsafe fn packed_scan32<const M: usize>(
 }
 
 /// `set_first` for 32 bytes.
-///
-/// # Safety
-///
-/// The CPU must have AVX2.
 #[inline]
 #[target_feature(enable = "avx2")]
-unsafe fn set_first32(block: &[u8; 32], set: &ByteSet) -> Option<usize> {
+fn set_first32(block: &[u8; 32], set: &ByteSet) -> Option<usize> {
     let c = load32(block);
     let entry = _mm256_or_si256(
         _mm256_shuffle_epi8(_mm256_broadcastsi128_si256(load(&set.lo)), c),
@@ -253,12 +220,8 @@ unsafe fn set_first32(block: &[u8; 32], set: &ByteSet) -> Option<usize> {
 }
 
 /// `set_scan` in blocks of 32 bytes.
-///
-/// # Safety
-///
-/// The CPU must have AVX2.
 #[target_feature(enable = "avx2")]
-pub(super) unsafe fn set_scan32(hay: &[u8], mut q: usize, set: &ByteSet) -> Result<usize, usize> {
+pub(super) fn set_scan32(hay: &[u8], mut q: usize, set: &ByteSet) -> Result<usize, usize> {
     while let Some(block) = hay.get(q..).and_then(<[u8]>::first_chunk::<32>) {
         if let Some(i) = set_first32(block, set) {
             return Ok(q + i);
@@ -268,11 +231,8 @@ pub(super) unsafe fn set_scan32(hay: &[u8], mut q: usize, set: &ByteSet) -> Resu
     Err(q)
 }
 
-/// # Safety
-///
-/// The CPU must have SSSE3.
 #[target_feature(enable = "ssse3")]
-pub(super) unsafe fn shuffle_dfa<const N: usize>(
+pub(super) fn shuffle_dfa<const N: usize>(
     hay: &[u8],
     mut at: usize,
     t: &ShuffleDfa<N>,

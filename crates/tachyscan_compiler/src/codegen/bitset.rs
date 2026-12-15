@@ -1,7 +1,7 @@
 //! The bit-set automaton: a forward scan for the first match end, and the
 //! steps of the leftmost-first search with captures in `bitset::find`.
 
-use super::{format_ident, quote, Block, Ident, Literal, TokenStream};
+use super::{Block, Ident, Literal, TokenStream, format_ident, quote};
 use crate::bitset::{BitSet, Reach, Step};
 use crate::num::narrow;
 
@@ -52,7 +52,7 @@ fn exception(x: &Ident, src: usize, set: &[u64]) -> TokenStream {
     let ors = set
         .iter()
         .enumerate()
-        .filter(|(_, &c)| c != 0)
+        .filter(|&(_, &c)| c != 0)
         .map(|(i, &c)| {
             let c = Literal::u64_suffixed(c);
             quote!(r[#i] |= #c & t;)

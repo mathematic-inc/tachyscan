@@ -1,7 +1,7 @@
 //! Pattern types of another crate, used through the traits that it exports.
 
 use tachyscan_fixture_cross_def::{
-    first_word_and_number, words, AssetId, BytesRegex as _, Date, Hex, Kind, Regex, RegexSet, Upper,
+    AssetId, BytesRegex as _, Date, Hex, Kind, Regex, RegexSet, Upper, first_word_and_number, words,
 };
 
 #[test]

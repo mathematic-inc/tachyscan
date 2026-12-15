@@ -7,7 +7,7 @@
 //! offset: from one start, every match of `A` comes before every match of
 //! `B` in preference order.
 
-use super::{format_ident, quote, Block, Compiled, Ident, Literal, Raw, TokenStream};
+use super::{Block, Compiled, Ident, Literal, Raw, TokenStream, format_ident, quote};
 use crate::plan::Part;
 
 /// The functions written for the parts.

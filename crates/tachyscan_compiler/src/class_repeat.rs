@@ -51,7 +51,7 @@ impl ClassRepeat {
         let mut members: Vec<u8> = set.iter().map(|&(lo, _)| alphabet.sym(lo)).collect();
         members.sort_unstable();
         members.dedup();
-        // As `gen::accel`: a DFA jumps over a run of the code points
+        // As `codegen::accel`: a DFA jumps over a run of the code points
         // outside the class to the next byte that starts a member, or over
         // a run of members in a haystack of text, which costs less than a
         // decode for each code point.

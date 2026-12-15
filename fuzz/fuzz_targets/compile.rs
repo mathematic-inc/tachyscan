@@ -2,7 +2,7 @@
 //! that `regex` accepts, and rejects every pattern that `regex` rejects.
 #![no_main]
 use libfuzzer_sys::fuzz_target;
-use tachyscan_compiler::{compile, gen, groups, Kind, Options};
+use tachyscan_compiler::{Kind, Options, codegen, compile, groups};
 
 fuzz_target!(|data: &[u8]| {
     let Ok(p) = std::str::from_utf8(data) else {
@@ -22,10 +22,10 @@ fuzz_target!(|data: &[u8]| {
     if let Ok(c) = ours {
         // Code generation, with the set planner, must not panic either.
         let k: proc_macro2::TokenStream = "::tachyscan".parse().unwrap();
-        let _ = gen::regex(&c, &k);
+        let _ = codegen::regex(&c, &k);
         let _ = c.explain().to_string();
         let pair = [c.clone(), c];
-        let _ = gen::regex_set(&pair, &k);
+        let _ = codegen::regex_set(&pair, &k);
         // A type that holds only some groups makes the others
         // non-capturing: the pattern still compiles.
         let n = groups(p, &opts).unwrap().len() as u32;

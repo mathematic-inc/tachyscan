@@ -28,8 +28,8 @@ zizmor = "1.33.1"
 "aqua:anordal/shellharden" = "4.3.2"
 "aqua:apple/pkl" = "0.33.1"
 "aqua:owenlamont/ryl" = "0.30.1"
-# Runs the wasm32-wasip1 tests.
-"github:bytecodealliance/wasmtime" = "49.0.4"
+# Runs the wasm32-wasip3 tests.
+"github:bytecodealliance/wasmtime" = "51.0.1"
 "github:mongodb/kingfisher" = "2.22.0"
 
 [tasks.check]

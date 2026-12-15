@@ -1,7 +1,7 @@
 //! The pattern types and functions of a `no_std` crate.
 
-use tachyscan::bytes::Regex as _;
 use tachyscan::Regex;
+use tachyscan::bytes::Regex as _;
 use tachyscan_fixture_no_std::*;
 
 #[test]

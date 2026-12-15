@@ -33,7 +33,9 @@ are not tracked.
 cargo add tachyscan
 ```
 
-It needs Rust 1.83 or later.
+It needs Rust 1.100 or later. On wasm32, the SIMD searches need the
+`simd128` target feature, and `relaxed-simd` makes them faster on x86-64
+hosts.
 
 ## Results
 
@@ -168,10 +170,9 @@ compile error here.
 - tests built to break each technique, as a reverse search or a jump
   out of a self-loop (`crates/tachyscan/tests/challenges.rs`);
 - the compile errors, at the pattern and with its line and column;
-- builds without `std` for `thumbv7em-none-eabihf` and
-  `wasm32-unknown-unknown`, and tests on `wasm32-wasip1`;
-- a build of the library with Rust 1.83, the minimum supported version,
-  and tests of the crates that use its derives;
+- builds without `std` for `thumbv7em-none-eabihf`, `wasm32-unknown-unknown`
+  and `wasm32v1-none`, and tests on `wasm32-wasip3` with no SIMD, with
+  `simd128`, and with `simd128` and `relaxed-simd`;
 - a crate that uses only the packaged crates.
 
 Two fuzz targets in `fuzz/` compare random haystacks and random patterns

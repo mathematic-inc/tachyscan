@@ -160,7 +160,7 @@ cat >"$R/engines/tachyscan/Cargo.toml" <<TOML
 [package]
 name = "main"
 version = "$version"
-edition = "2021"
+edition = "2024"
 publish = false
 
 [[bin]]

@@ -11,7 +11,7 @@ use std::io::Write;
 use std::process::{Command, Stdio};
 
 use quote::quote;
-use tachyscan_compiler::{compile, gen, Kind, Options, Value};
+use tachyscan_compiler::{Kind, Options, Value, codegen, compile};
 
 fn usage() -> ! {
     eprintln!("usage: tachyscan <explain|expand> [--bytes] [--flag KEY[=VALUE]]... PATTERN");
@@ -64,7 +64,10 @@ fn main() {
     };
     match cmd.as_str() {
         "explain" => print!("{}", c.explain()),
-        "expand" => print!("{}", pretty(&gen::regex(&c, &quote!(::tachyscan)).items)),
+        "expand" => print!(
+            "{}",
+            pretty(&codegen::regex(&c, &quote!(::tachyscan)).items)
+        ),
         _ => usage(),
     }
 }
@@ -73,7 +76,7 @@ fn main() {
 fn pretty(ts: &proc_macro2::TokenStream) -> String {
     let src = ts.to_string();
     let Ok(mut child) = Command::new("rustfmt")
-        .args(["--edition", "2021"])
+        .args(["--edition", "2024"])
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .spawn()

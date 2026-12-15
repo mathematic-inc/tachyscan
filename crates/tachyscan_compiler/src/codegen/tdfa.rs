@@ -1,8 +1,8 @@
 //! Tagged DFA captures.
 
 use super::{
-    byte_pat, format_ident, quote, sym_pat, Accel, CpNames, Encoding, Ident, Literal, Out, Src,
-    Tdfa, TokenStream,
+    Accel, CpNames, Encoding, Ident, Literal, Out, Src, Tdfa, TokenStream, byte_pat, format_ident,
+    quote, sym_pat,
 };
 use crate::num::narrow;
 
