@@ -19,7 +19,7 @@ use std::hint::black_box;
 
 use tachyscan::bytes::Regex;
 
-use crate::{crossover, fastest, Rng, FILL, LEN};
+use crate::{FILL, LEN, Rng, crossover, fastest};
 
 #[derive(Regex)]
 #[regex(r"(?-u)\A(?:[^E]|E[^E])*")]
@@ -221,7 +221,9 @@ fn time(search: Search, hay: &[u8]) -> f64 {
 }
 
 pub(crate) fn run() {
-    println!("| exit set | jump | form without it | time with q = 0.001, 0.01, 0.1: jump | form | exit share where they tie (3 runs) |");
+    println!(
+        "| exit set | jump | form without it | time with q = 0.001, 0.01, 0.1: jump | form | exit share where they tie (3 runs) |"
+    );
     println!("|---|---|---|---|---|---|");
     for set in &SETS {
         let rows = set

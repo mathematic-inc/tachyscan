@@ -3,7 +3,7 @@
 //! its start.
 
 use std::cell::RefCell;
-use std::ffi::{c_char, c_int, c_uint, c_ulonglong, c_void, CStr, CString};
+use std::ffi::{CStr, CString, c_char, c_int, c_uint, c_ulonglong, c_void};
 use std::ptr::{self, NonNull};
 
 #[repr(C)]
@@ -25,7 +25,7 @@ struct CompileError {
 type OnMatch = unsafe extern "C" fn(c_uint, c_ulonglong, c_ulonglong, c_uint, *mut c_void) -> c_int;
 
 #[link(name = "hs")]
-extern "C" {
+unsafe extern "C" {
     fn hs_compile_multi(
         expressions: *const *const c_char,
         flags: *const c_uint,

@@ -31,7 +31,7 @@
 use regex_automata::util::look::{Look, LookMatcher};
 
 use crate::cp::Alphabet;
-use crate::ir::{is_unicode_word, Nfa, State};
+use crate::ir::{Nfa, State, is_unicode_word};
 use crate::num::narrow;
 
 /// The most positions: eight words of state.
@@ -144,7 +144,7 @@ impl Over<'_> {
     }
 
     /// Number of input units.
-    fn units(&self) -> usize {
+    const fn units(&self) -> usize {
         match self {
             Over::Bytes => 256,
             Over::CodePoints(a, _) => a.len(),

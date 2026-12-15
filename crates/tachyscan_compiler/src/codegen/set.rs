@@ -1,7 +1,7 @@
 //! The set search.
 
 use super::{
-    cp_tables, dfa_tables, format_ident, quote, Block, Dfa, Ident, Literal, Quit, Tab, ToTokens,
+    Block, Dfa, Ident, Literal, Quit, Tab, ToTokens, cp_tables, dfa_tables, format_ident, quote,
 };
 
 impl Block<'_> {

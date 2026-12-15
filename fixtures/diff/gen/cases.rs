@@ -10,7 +10,7 @@
 use std::fmt::Write as _;
 use std::path::{Path, PathBuf};
 
-use tachyscan_compiler::{compile, groups, ForceBackend, Group, Kind, Options, Split};
+use tachyscan_compiler::{ForceBackend, Group, Kind, Options, Split, compile, groups};
 
 /// A test pattern, its options and haystacks, and the variants to compile.
 #[derive(Clone)]
@@ -43,10 +43,10 @@ const VARIANTS_CORPUS: &[&str] = &["default", "bitset", "partial", "stride", "sp
 /// Keywords that a field takes as a raw identifier.
 const KEYWORDS: &[&str] = &[
     "abstract", "as", "async", "await", "become", "box", "break", "const", "continue", "do", "dyn",
-    "else", "enum", "extern", "false", "final", "fn", "for", "if", "impl", "in", "let", "loop",
-    "macro", "match", "mod", "move", "mut", "override", "priv", "pub", "ref", "return", "static",
-    "struct", "trait", "true", "try", "type", "typeof", "unsafe", "unsized", "use", "virtual",
-    "where", "while", "yield",
+    "else", "enum", "extern", "false", "final", "fn", "for", "gen", "if", "impl", "in", "let",
+    "loop", "macro", "match", "mod", "move", "mut", "override", "priv", "pub", "ref", "return",
+    "static", "struct", "trait", "true", "try", "type", "typeof", "unsafe", "unsized", "use",
+    "virtual", "where", "while", "yield",
 ];
 
 /// The declaration and the access path of the field for group `i`. A
@@ -225,12 +225,14 @@ fn unescape(s: &str) -> Vec<u8> {
     let b = s.as_bytes();
     let mut i = 0;
     while i < b.len() {
-        if b[i] == b'\\' && i + 3 < b.len() && b[i + 1] == b'x' {
-            if let Ok(v) = u8::from_str_radix(&s[i + 2..i + 4], 16) {
-                out.push(v);
-                i += 4;
-                continue;
-            }
+        if b[i] == b'\\'
+            && i + 3 < b.len()
+            && b[i + 1] == b'x'
+            && let Ok(v) = u8::from_str_radix(&s[i + 2..i + 4], 16)
+        {
+            out.push(v);
+            i += 4;
+            continue;
         }
         out.push(b[i]);
         i += 1;
@@ -338,7 +340,7 @@ fn hand_written(corpus: &Path) -> Vec<TestCase> {
         let haystacks = c
             .get("haystacks")
             .and_then(toml::Value::as_array)
-            .map(|a| {
+            .map_or_default(|a| {
                 a.iter()
                     .map(|h| {
                         let h = h.as_str().unwrap();
@@ -349,8 +351,7 @@ fn hand_written(corpus: &Path) -> Vec<TestCase> {
                         }
                     })
                     .collect()
-            })
-            .unwrap_or_default();
+            });
         cases.push(TestCase {
             origin: format!("hand:{i}"),
             pattern: c["pattern"].as_str().unwrap().replace("\\n", "\n"),

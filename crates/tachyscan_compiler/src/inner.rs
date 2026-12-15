@@ -168,10 +168,10 @@ fn has_no_earlier_match(prefix: &Hir, literals: &[Vec<u8>]) -> bool {
     // With one literal, an occurrence that crosses the prefix boundary must
     // overlap another occurrence of it, so the prefix must consume every
     // byte of the literal.
-    if let [lit] = literals {
-        if !lit.iter().all(|&b| can_consume_byte(prefix, b)) {
-            return true;
-        }
+    if let [lit] = literals
+        && !lit.iter().all(|&b| can_consume_byte(prefix, b))
+    {
+        return true;
     }
     let props = prefix.properties();
     if props.minimum_len().is_some() && props.minimum_len() == props.maximum_len() {

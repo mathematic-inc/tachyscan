@@ -1,10 +1,10 @@
 //! The forward search of a stride table (`stride::StrideTable`).
 
 use super::{
-    format_ident, quote, reads_lb, start_match_with, Block, Dfa, Ident, Literal, TokenStream,
+    Block, Dfa, Ident, Literal, TokenStream, format_ident, quote, reads_lb, start_match_with,
 };
 use crate::num::narrow;
-use crate::stride::{StrideTable, STRIDE};
+use crate::stride::{STRIDE, StrideTable};
 
 /// A static of little-endian entries of `width` bytes, 2 or 4, and a
 /// closure that reads entry `j` with one bounds check.

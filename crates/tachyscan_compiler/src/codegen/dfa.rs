@@ -1,8 +1,8 @@
 //! DFAs over bytes.
 
 use super::{
-    cp_start_match, format_ident, limit_guards, limit_tokens, quote, runs, stop_tokens, BTreeSet,
-    Block, Dfa, Encoding, FwdForm, Ident, Literal, ToTokens, TokenStream,
+    BTreeSet, Block, Dfa, Encoding, FwdForm, Ident, Literal, ToTokens, TokenStream, cp_start_match,
+    format_ident, limit_guards, limit_tokens, quote, runs, stop_tokens,
 };
 use crate::num::narrow;
 
@@ -87,11 +87,7 @@ pub(super) fn sym_pat(lo: u8, hi: u8) -> TokenStream {
 }
 
 fn range_pat(l: &Literal, h: &Literal, one: bool) -> TokenStream {
-    if one {
-        quote!(#l)
-    } else {
-        quote!(#l..=#h)
-    }
+    if one { quote!(#l) } else { quote!(#l..=#h) }
 }
 
 /// `b'a'` for a printable ASCII byte, else a number.

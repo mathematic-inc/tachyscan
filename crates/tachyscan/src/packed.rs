@@ -99,8 +99,14 @@ fn first<const N: usize>(
     n: usize,
     mut confirm: impl FnMut(usize, u8) -> bool,
 ) -> Option<usize> {
-    for (k, word) in lanes.chunks_exact(8).enumerate().take(n.div_ceil(8)) {
-        let mut set = u64::from_le_bytes(word.try_into().expect("8 lanes"));
+    for (k, word) in lanes
+        .as_chunks::<8>()
+        .0
+        .iter()
+        .enumerate()
+        .take(n.div_ceil(8))
+    {
+        let mut set = u64::from_le_bytes(*word);
         let rest = n - k * 8;
         if rest < 8 {
             set &= (1 << (rest * 8)) - 1;

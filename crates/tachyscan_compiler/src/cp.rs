@@ -54,7 +54,7 @@ pub(crate) struct Alphabet {
 impl Alphabet {
     /// Number of symbols.
     #[must_use]
-    pub(crate) fn len(&self) -> usize {
+    pub(crate) const fn len(&self) -> usize {
         self.reps.len()
     }
 
@@ -62,12 +62,12 @@ impl Alphabet {
     /// valid UTF-8. A step then reads only the first byte of a code point,
     /// as a byte step does, and steps over the whole code point.
     #[must_use]
-    pub(crate) fn non_ascii_is_one_symbol(&self) -> bool {
+    pub(crate) const fn non_ascii_is_one_symbol(&self) -> bool {
         self.invalid.is_none() && self.ranges.len() == 1
     }
 
     /// The symbols, in order.
-    pub(crate) fn symbols(&self) -> impl Iterator<Item = u8> + Clone {
+    pub(crate) fn symbols(&self) -> impl Iterator<Item = u8> + Clone + use<> {
         (0..=u8::MAX).take(self.len())
     }
 
@@ -1018,10 +1018,11 @@ impl Det<'_> {
                     }
                 }
                 CState::Sym { set, next } => {
-                    if let Some(c) = c {
-                        if syms_has(set, c) && !kernel.contains(next) {
-                            kernel.push(*next);
-                        }
+                    if let Some(c) = c
+                        && syms_has(set, c)
+                        && !kernel.contains(next)
+                    {
+                        kernel.push(*next);
                     }
                 }
                 _ => unreachable!("closures hold symbol and match states"),

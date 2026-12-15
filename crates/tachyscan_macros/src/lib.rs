@@ -14,7 +14,7 @@ use syn::{
     PathArguments, Token, Type,
 };
 use tachyscan_compiler::{
-    compile, gen, groups, CompileError, Compiled, Group, Kind, Options, Value,
+    CompileError, Compiled, Group, Kind, Options, Value, codegen, compile, groups,
 };
 
 /// Derives `tachyscan::Regex` for a struct. See that trait.
@@ -377,7 +377,9 @@ fn regex(input: &DeriveInput, kind: Kind) -> syn::Result<TokenStream2> {
     let Data::Struct(data) = &input.data else {
         return Err(Error::new_spanned(
             &input.ident,
-            format!("`#[derive({derive})]` needs a struct whose fields hold the groups; derive `RegexSet` on an enum"),
+            format!(
+                "`#[derive({derive})]` needs a struct whose fields hold the groups; derive `RegexSet` on an enum"
+            ),
         ));
     };
     let attr = regex_attr(&input.attrs, kind, true)?.ok_or_else(|| {
@@ -424,7 +426,7 @@ fn regex(input: &DeriveInput, kind: Kind) -> syn::Result<TokenStream2> {
         quote!()
     };
     let pattern = &compiled.pattern;
-    let gen::Searches {
+    let codegen::Searches {
         items,
         state,
         is_match,
@@ -432,7 +434,7 @@ fn regex(input: &DeriveInput, kind: Kind) -> syn::Result<TokenStream2> {
         find,
         captures,
         slots,
-    } = gen::regex(&compiled, &lib);
+    } = codegen::regex(&compiled, &lib);
     let allow = allow();
     Ok(quote! {
         #allow
@@ -521,7 +523,9 @@ fn regex_set(input: &DeriveInput, kind: Kind) -> syn::Result<TokenStream2> {
     let Data::Enum(data) = &input.data else {
         return Err(Error::new_spanned(
             &input.ident,
-            format!("`#[derive({derive})]` needs an enum with one variant for each pattern; derive `Regex` on a struct"),
+            format!(
+                "`#[derive({derive})]` needs an enum with one variant for each pattern; derive `Regex` on a struct"
+            ),
         ));
     };
     if !input.generics.params.is_empty() || input.generics.where_clause.is_some() {
@@ -544,11 +548,11 @@ fn regex_set(input: &DeriveInput, kind: Kind) -> syn::Result<TokenStream2> {
     }
     let (compiled, variants) = compile_variants(data, kind, &opts)?;
     let lib = library(attr.as_ref().and_then(|a| a.krate.as_ref()));
-    let gen::SetSearches {
+    let codegen::SetSearches {
         items,
         is_match,
         matches,
-    } = gen::regex_set(&compiled, &lib);
+    } = codegen::regex_set(&compiled, &lib);
     let trait_path = match kind {
         Kind::Text => quote!(#lib::RegexSet),
         Kind::Bytes => quote!(#lib::bytes::RegexSet),

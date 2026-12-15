@@ -247,7 +247,7 @@ impl Options {
             "line_terminator" => {
                 self.line_terminator = match value {
                     Value::Absent => {
-                        return Err(bad_value("needs a value: `line_terminator = b'\\0'`"))
+                        return Err(bad_value("needs a value: `line_terminator = b'\\0'`"));
                     }
                     Value::Int(n) => u8::try_from(n).map_err(|_| bad_value("expected one byte"))?,
                     _ => return Err(bad_value("expected a byte, such as b'\\n' or 10")),
@@ -261,7 +261,7 @@ impl Options {
                     _ => {
                         return Err(bad_value(
                             "expected `\"auto\"`, `\"always\"` or `\"never\"`",
-                        ))
+                        ));
                     }
                 }
             }
@@ -273,7 +273,7 @@ impl Options {
                     _ => {
                         return Err(bad_value(
                             "expected `\"auto\"`, `\"always\"` or `\"never\"`",
-                        ))
+                        ));
                     }
                 }
             }
@@ -285,16 +285,18 @@ impl Options {
                     Value::Str("structured") => ForceBackend::Structured,
                     Value::Str("tdfa") => ForceBackend::Tdfa,
                     Value::Str(_) => return Err(bad_value("unknown backend")),
-                    _ => return Err(bad_value(
-                        "expected `\"bitset\"`, `\"dfa-code\"`, `\"dfa-table\"`, `\"structured\"` or `\"tdfa\"`",
-                    )),
+                    _ => {
+                        return Err(bad_value(
+                            "expected `\"bitset\"`, `\"dfa-code\"`, `\"dfa-table\"`, `\"structured\"` or `\"tdfa\"`",
+                        ));
+                    }
                 });
             }
             _ => {
                 return Err(OptionError {
                     message: format!("unknown option `{key}`"),
                     in_value: false,
-                })
+                });
             }
         }
         Ok(())

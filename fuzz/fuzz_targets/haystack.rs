@@ -3,7 +3,7 @@
 use libfuzzer_sys::fuzz_target;
 use std::sync::LazyLock;
 use tachyscan::bytes::Regex as _;
-use tachyscan::{bytes, Regex, RegexSet};
+use tachyscan::{Regex, RegexSet, bytes};
 
 type Groups = Vec<Vec<Option<(usize, usize)>>>;
 

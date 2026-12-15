@@ -72,7 +72,7 @@ fn crossover(lo: f64, hi: f64, mut diff: impl FnMut(f64) -> (f64, f64)) -> Strin
     let (mut lo, mut hi) = (lo.ln(), hi.ln());
     let mut rate = 0.0;
     for _ in 0..14 {
-        let mid = (lo + hi) / 2.0;
+        let mid = f64::midpoint(lo, hi);
         let (d, r) = diff(mid.exp());
         rate = r;
         if d > 0.0 {

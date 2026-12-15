@@ -1,7 +1,7 @@
 //! Small cases from the specification.
 
 use tachyscan::bytes::{Regex as _, RegexSet as _};
-use tachyscan::{bytes, Regex, RegexSet};
+use tachyscan::{Regex, RegexSet, bytes};
 
 #[derive(Regex)]
 #[regex(r"(a|ab)")]

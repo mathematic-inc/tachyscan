@@ -1,6 +1,6 @@
 //! Serializes dense DFAs at build time: the "ahead-of-time table" baseline,
 //! loaded at run time with zero-copy `DFA::from_bytes`.
-use regex_automata::dfa::{dense, regex::Regex, StartKind};
+use regex_automata::dfa::{StartKind, dense, regex::Regex};
 use regex_automata::nfa::thompson;
 use std::path::PathBuf;
 
@@ -35,10 +35,10 @@ fn main() {
         )
         .unwrap();
     }
-    if std::env::var_os("CARGO_FEATURE_HYPERSCAN").is_some() {
-        if let Some(dir) = std::env::var_os("HYPERSCAN_LIB_DIR") {
-            println!("cargo:rustc-link-search=native={}", dir.to_string_lossy());
-        }
+    if std::env::var_os("CARGO_FEATURE_HYPERSCAN").is_some()
+        && let Some(dir) = std::env::var_os("HYPERSCAN_LIB_DIR")
+    {
+        println!("cargo:rustc-link-search=native={}", dir.to_string_lossy());
     }
     println!("cargo:rerun-if-env-changed=HYPERSCAN_LIB_DIR");
     println!("cargo:rerun-if-changed=build.rs");

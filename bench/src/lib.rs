@@ -340,7 +340,7 @@ static ALT_R: &Aligned<[u8]> = &Aligned {
 
 /// Ahead-of-time tables: dense DFAs serialized by `build.rs`.
 pub mod aot {
-    use super::{Aligned, AotRegex, ALT_F, ALT_R, ASSET_F, DFA, LIT_F, LIT_R};
+    use super::{ALT_F, ALT_R, ASSET_F, Aligned, AotRegex, DFA, LIT_F, LIT_R};
 
     /// The anchored DFA of `\A[A-Z]{2}[0-9]{4}\z`.
     ///

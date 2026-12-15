@@ -46,6 +46,13 @@ jobs:
           build-mode: none
           languages: ${{ matrix.language }}
           queries: security-extended
+          # The fixtures, the benchmarks and the fuzz targets do not ship. The
+          # differential shards alone hold about 2,700 generated matchers.
+          config: |
+            paths-ignore:
+              - bench
+              - fixtures
+              - fuzz
 
       - name: Perform CodeQL analysis
         uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6

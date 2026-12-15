@@ -1,6 +1,6 @@
 //! Prefilters.
 
-use super::{quote, Block, Ident, Literal, Prefilter, TokenStream};
+use super::{Block, Ident, Literal, Prefilter, TokenStream, quote};
 use crate::prefilter::Folded;
 
 impl Block<'_> {

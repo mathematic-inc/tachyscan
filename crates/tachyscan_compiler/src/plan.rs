@@ -10,9 +10,9 @@ use regex_syntax::hir::{Capture, Hir, HirKind, Look};
 use crate::dfa::{self, Dfa, DfaSkip, Direction};
 use crate::ir::Nfa;
 use crate::options::{CodePoints, ForceBackend, Kind, Options, Split};
-use crate::parse::{parse, CompileError};
+use crate::parse::{CompileError, parse};
 use crate::prefilter::Prefilter;
-use crate::stride::{StrideTable, STRIDE};
+use crate::stride::{STRIDE, StrideTable};
 use crate::structured::Structured;
 use crate::tdfa::Tdfa;
 
@@ -362,8 +362,8 @@ fn skips(p: &Program, opts: &Options) -> bool {
 }
 
 /// Whether the forward DFA of `p` jumps out of each start state that can
-/// match (`gen::accel`). A table jumps out of a start state only when it
-/// does not match (`gen::table_jumps`).
+/// match (`codegen::accel`). A table jumps out of a start state only when it
+/// does not match (`codegen::table_jumps`).
 fn starts_jump(p: &Program) -> bool {
     let Some((d, enc)) = &p.fwd else {
         return false;
@@ -372,10 +372,10 @@ fn starts_jump(p: &Program) -> bool {
     starts.sort_unstable();
     starts.dedup();
     let table =
-        (*enc == Encoding::Table).then(|| crate::gen::table_jumps(d, p.prefilter.is_some()));
+        (*enc == Encoding::Table).then(|| crate::codegen::table_jumps(d, p.prefilter.is_some()));
     starts.iter().filter(|&&s| s != 0).all(|&s| {
         table.as_ref().map_or_else(
-            || crate::gen::accel(d, s, Encoding::Code).is_some(),
+            || crate::codegen::accel(d, s, Encoding::Code).is_some(),
             |jumps| jumps.iter().any(|j| j.0 == s && s > d.max_match),
         )
     })
@@ -876,7 +876,9 @@ fn structured_code(
         None
     };
     if matches!(opts.force, Some(ForceBackend::Structured)) && structured.is_none() {
-        return Err(CompileError::plain("backend = \"structured\" was forced, but the pattern does not fit the structural rules"));
+        return Err(CompileError::plain(
+            "backend = \"structured\" was forced, but the pattern does not fit the structural rules",
+        ));
     }
     Ok(structured)
 }
@@ -1040,10 +1042,12 @@ fn bit_set(
             decisions.push(format!("main: bit-set automaton applies: {}", b.describe()));
             Ok(b)
         }
-        None if matches!(opts.force, Some(ForceBackend::BitSet)) => Err(CompileError::plain(format!(
-            "backend = \"bitset\" was forced, but the bit-set automaton does not apply: {}",
-            why.join("; ")
-        ))),
+        None if matches!(opts.force, Some(ForceBackend::BitSet)) => {
+            Err(CompileError::plain(format!(
+                "backend = \"bitset\" was forced, but the bit-set automaton does not apply: {}",
+                why.join("; ")
+            )))
+        }
         None => Err(CompileError::plain(format!(
             "no automaton fits the pattern. The DFAs do not answer every search (dfa_size_limit = {} bytes), and the bit-set automaton does not apply: {}",
             opts.dfa_size_limit,
@@ -1142,7 +1146,7 @@ fn fwd_form(
     // four-byte table.
     let jumps = opts.accelerate
         && d.live_states()
-            .any(|q| crate::gen::accel(d, q, Encoding::Code).is_some());
+            .any(|q| crate::codegen::accel(d, q, Encoding::Code).is_some());
     if opts.force.is_none()
         && !stop
         && (opts.dfa_stride == Some(STRIDE) || (opts.dfa_stride.is_none() && !jumps))
@@ -1242,13 +1246,14 @@ fn byte_rev(
 /// `memchr`. The plain search then skips the text between candidates, as
 /// the inner literal search does.
 fn start_jumps((fwd, enc): &(Dfa, Encoding)) -> bool {
-    let memchr = |a: Option<crate::gen::Accel>| matches!(a, Some(crate::gen::Accel::Memchr(_)));
+    let memchr =
+        |a: Option<crate::codegen::Accel>| matches!(a, Some(crate::codegen::Accel::Memchr(_)));
     match enc {
         Encoding::Code => fwd
             .start_unanchored
             .iter()
-            .any(|&q| memchr(crate::gen::accel(fwd, q, Encoding::Code))),
-        Encoding::Table => crate::gen::table_jumps(fwd, false)
+            .any(|&q| memchr(crate::codegen::accel(fwd, q, Encoding::Code))),
+        Encoding::Table => crate::codegen::table_jumps(fwd, false)
             .into_iter()
             .any(|j| fwd.start_unanchored.contains(&j.0) && memchr(Some(j.1))),
     }
@@ -1503,20 +1508,20 @@ impl fmt::Display for Explain<'_> {
         }
         if let Some((d, enc)) = &p.fwd {
             let (mut memchr, mut set) = (0, 0);
-            let accels: Vec<crate::gen::Accel> = match enc {
+            let accels: Vec<crate::codegen::Accel> = match enc {
                 Encoding::Code => d
                     .live_states()
-                    .filter_map(|q| crate::gen::accel(d, q, Encoding::Code))
+                    .filter_map(|q| crate::codegen::accel(d, q, Encoding::Code))
                     .collect(),
-                Encoding::Table => crate::gen::table_jumps(d, p.prefilter.is_some())
+                Encoding::Table => crate::codegen::table_jumps(d, p.prefilter.is_some())
                     .into_iter()
                     .map(|j| j.1)
                     .collect(),
             };
             for a in accels {
                 match a {
-                    crate::gen::Accel::Memchr(_) => memchr += 1,
-                    crate::gen::Accel::Set { .. } => set += 1,
+                    crate::codegen::Accel::Memchr(_) => memchr += 1,
+                    crate::codegen::Accel::Set { .. } => set += 1,
                 }
             }
             if memchr + set > 0 && p.structured.is_none() && c.options.accelerate {
@@ -1531,8 +1536,8 @@ impl fmt::Display for Explain<'_> {
                 .live_states()
                 .filter(|&q| {
                     matches!(
-                        crate::gen::accel(d, q, Encoding::Code),
-                        Some(crate::gen::Accel::Memchr(_))
+                        crate::codegen::accel(d, q, Encoding::Code),
+                        Some(crate::codegen::Accel::Memchr(_))
                     )
                 })
                 .count();
@@ -1760,7 +1765,7 @@ mod tests {
             });
             let d = c.main.fwd.unwrap().0;
             d.live_states()
-                .filter_map(|q| crate::gen::accel(&d, q, Encoding::Code))
+                .filter_map(|q| crate::codegen::accel(&d, q, Encoding::Code))
                 .collect::<Vec<_>>()
         };
         // In valid UTF-8, each code point leads back to the state, so a
@@ -1772,7 +1777,7 @@ mod tests {
             assert!(!text.is_empty(), "{p}");
             assert!(
                 text.iter()
-                    .all(|a| matches!(a, crate::gen::Accel::Memchr(_))),
+                    .all(|a| matches!(a, crate::codegen::Accel::Memchr(_))),
                 "{p}"
             );
             assert!(jumps(p, Kind::Bytes).len() < text.len(), "{p}");
@@ -1833,15 +1838,17 @@ mod tests {
             "only an invalid byte quits"
         );
         assert!(plan(r"\w+", bytes).main.fwd.unwrap().0.quit.is_none());
-        assert!(plan(r"\p{L}{8,13}", |_| {})
-            .main
-            .fwd
-            .unwrap()
-            .0
-            .alphabet
-            .unwrap()
-            .invalid
-            .is_none());
+        assert!(
+            plan(r"\p{L}{8,13}", |_| {})
+                .main
+                .fwd
+                .unwrap()
+                .0
+                .alphabet
+                .unwrap()
+                .invalid
+                .is_none()
+        );
     }
 
     #[test]

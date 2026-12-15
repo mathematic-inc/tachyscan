@@ -485,10 +485,10 @@ impl<'a> Builder<'a> {
             let mut seen = vec![false; self.nfa.states.len()];
             let mut raw = Vec::new();
             for (s, vals) in consuming {
-                if let Some(n) = self.next_of(s, b) {
-                    if !std::mem::replace(&mut seen[n as usize], true) {
-                        raw.push((n, vals));
-                    }
+                if let Some(n) = self.next_of(s, b)
+                    && !std::mem::replace(&mut seen[n as usize], true)
+                {
+                    raw.push((n, vals));
                 }
             }
             if raw.is_empty() {

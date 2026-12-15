@@ -79,7 +79,7 @@ impl Structured {
 
     /// Match length in bytes; never 0.
     #[must_use]
-    pub(crate) fn match_len(&self) -> usize {
+    pub(crate) const fn match_len(&self) -> usize {
         self.sets.len()
     }
 

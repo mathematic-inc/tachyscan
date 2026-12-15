@@ -1,9 +1,16 @@
 use core::arch::wasm32::{
     i8x16_lt, i8x16_splat, u8x16_bitmask, u8x16_eq, u8x16_extract_lane, u8x16_shr, u8x16_splat,
-    u8x16_swizzle, v128, v128_and, v128_bitselect, v128_load, v128_not, v128_or,
+    v128, v128_and, v128_bitselect, v128_load, v128_not, v128_or,
 };
+// Every lookup index is below 16. There the relaxed swizzle gives the same
+// lanes, and Wasmtime makes it one `pshufb` on x86-64 in place of two
+// instructions.
+#[cfg(target_feature = "relaxed-simd")]
+use core::arch::wasm32::u8x16_relaxed_swizzle as lookup;
+#[cfg(not(target_feature = "relaxed-simd"))]
+use core::arch::wasm32::u8x16_swizzle as lookup;
 
-use super::{pair_blocks, BITS};
+use super::{BITS, pair_blocks};
 use crate::byteset::ByteSet;
 use crate::packed::Masks;
 use crate::pair::Pair;
@@ -22,8 +29,8 @@ pub(super) fn packed_block<const M: usize>(blocks: &[&[u8; 16]; M], m: &Masks<M>
     let mut r = u8x16_splat(0xFF);
     for i in 0..M {
         let c = load(blocks[i]);
-        let lo = u8x16_swizzle(load(&m.lo[i]), v128_and(c, nib));
-        let hi = u8x16_swizzle(load(&m.hi[i]), u8x16_shr(c, 4));
+        let lo = lookup(load(&m.lo[i]), v128_and(c, nib));
+        let hi = lookup(load(&m.hi[i]), u8x16_shr(c, 4));
         r = v128_and(r, v128_and(lo, hi));
     }
     let mut out = [0u8; 16];
@@ -58,16 +65,12 @@ pub(super) fn pair_scan(
 #[inline]
 fn set_first(block: &[u8; 16], set: &ByteSet) -> Option<usize> {
     let c = load(block);
-    // `swizzle` gives 0 for an index of 16 or more, so both tables take the
-    // low nibble, and the top bit picks one.
+    // `lookup` takes indices below 16, so both tables take the low nibble,
+    // and the top bit picks one.
     let low = v128_and(c, u8x16_splat(0xF));
     let top = i8x16_lt(c, i8x16_splat(0));
-    let entry = v128_bitselect(
-        u8x16_swizzle(load(&set.hi), low),
-        u8x16_swizzle(load(&set.lo), low),
-        top,
-    );
-    let bit = u8x16_swizzle(load(&BITS), u8x16_shr(c, 4));
+    let entry = v128_bitselect(lookup(load(&set.hi), low), lookup(load(&set.lo), low), top);
+    let bit = lookup(load(&BITS), u8x16_shr(c, 4));
     let mask = u8x16_bitmask(v128_not(u8x16_eq(v128_and(entry, bit), u8x16_splat(0))));
     (mask != 0).then(|| mask.trailing_zeros() as usize)
 }
@@ -96,7 +99,7 @@ pub(super) fn shuffle_dfa<const N: usize>(
     let mut mat = None;
     let mut v = u8x16_splat(s);
     while at < hay.len() {
-        v = u8x16_swizzle(
+        v = lookup(
             load(&t.rows[usize::from(t.classes[usize::from(hay[at])])]),
             v,
         );

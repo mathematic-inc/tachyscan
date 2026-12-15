@@ -4,7 +4,7 @@ use core::arch::aarch64::{
     vreinterpretq_u16_u8, vshrn_n_u16, vshrq_n_u8, vst1q_u8, vtstq_u8,
 };
 
-use super::{pair_blocks, BITS};
+use super::{BITS, pair_blocks};
 use crate::byteset::ByteSet;
 use crate::packed::Masks;
 use crate::pair::Pair;

@@ -6,7 +6,7 @@
 //! the determinizer's working memory and `dfa_size_limit` caps the DFA, so
 //! an exponential DFA stops early instead of exhausting resources.
 
-use regex_automata::dfa::{dense, Automaton, StartKind};
+use regex_automata::dfa::{Automaton, StartKind, dense};
 use regex_automata::nfa::thompson;
 use regex_automata::util::start;
 use regex_automata::{Anchored, MatchKind};
@@ -42,14 +42,14 @@ pub(crate) struct Dfa {
     /// runs are then indexed by symbol, and `classes` is unused.
     pub alphabet: Option<crate::cp::Alphabet>,
     /// A forward DFA over bytes that searches valid UTF-8: a jump can skip
-    /// whole code points (`gen::accel`).
+    /// whole code points (`codegen::accel`).
     pub utf8: bool,
 }
 
 impl Dfa {
     /// Number of states, the dead state included.
     #[must_use]
-    pub(crate) fn len(&self) -> usize {
+    pub(crate) const fn len(&self) -> usize {
         self.eoi.len()
     }
 
@@ -149,7 +149,7 @@ impl Dfa {
         // Kahn's algorithm: a state comes after every state that steps to it.
         let mut ready: Vec<u32> = preds
             .iter()
-            .filter(|(_, &n)| n == 0)
+            .filter(|&(_, &n)| n == 0)
             .map(|(&s, _)| s)
             .collect();
         let mut order = Vec::with_capacity(live.len());
@@ -307,12 +307,8 @@ impl Dfa {
 
     /// Element width for tables.
     #[must_use]
-    pub(crate) fn width(&self) -> usize {
-        if self.len() <= 256 {
-            1
-        } else {
-            2
-        }
+    pub(crate) const fn width(&self) -> usize {
+        if self.len() <= 256 { 1 } else { 2 }
     }
 }
 

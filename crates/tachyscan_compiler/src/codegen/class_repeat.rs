@@ -1,6 +1,6 @@
 //! The search for runs of one class (`crate::class_repeat`).
 
-use super::{cp::sym_pats, format_ident, quote, Block, Ident};
+use super::{Block, Ident, cp::sym_pats, format_ident, quote};
 use crate::class_repeat::ClassRepeat;
 
 impl Block<'_> {
