@@ -9,7 +9,7 @@ publish = false
 
 [dev-dependencies]
 tachyscan = { path = "../../crates/tachyscan" }
-trybuild = "=1.0.127"
+trybuild = "=1.0.128"
 
 [lints]
 workspace = true
